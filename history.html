@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My History | Steady Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/history.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <p class="site-name">Steady Log</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Log Today</a></li>
+        <li><a href="history.html" aria-current="page">My History</a></li>
+        <li><a href="about.html">About ET</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <h1>My History</h1>
+    <p>Review your recent check-ins.</p>
+    <fieldset id="history-range">
+      <legend>Choose a date range</legend>
+      <div class="choice-group">
+        <label><input type="radio" name="range" value="7" checked><span>Last 7 days</span></label>
+        <label><input type="radio" name="range" value="14"><span>Last 14 days</span></label>
+      </div>
+    </fieldset>
+    <section aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Tremor levels at a glance</h2>
+      <p id="chart-summary">Your chart summary will appear here.</p>
+      <div id="history-chart" aria-hidden="true"></div>
+    </section>
+    <section aria-labelledby="entries-heading">
+      <h2 id="entries-heading">Daily entries</h2>
+      <table>
+        <caption>Daily check-ins in the selected date range</caption>
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Tremor level</th>
+            <th scope="col">Caffeine</th>
+            <th scope="col">Sleep</th>
+            <th scope="col">Stress</th>
+            <th scope="col">Medication</th>
+            <th scope="col">Notes</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="history-entries">
+          <tr><td colspan="8">Your saved entries will appear here.</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <p id="history-status" aria-live="polite"></p>
+  </main>
+  <footer>
+    <p>Steady Log — a personal tracking project.</p>
+  </footer>
+</body>
+</html>

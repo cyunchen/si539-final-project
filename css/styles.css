@@ -1,0 +1,318 @@
+/* Shared colors and fonts keep all pages consistent. */
+:root {
+  color-scheme: dark;
+  --color-bg: #1E2318;
+  --color-surface: #333D29;
+  --color-text: #F7F4EC;
+  --color-heading: #C2C5AA;
+  --color-link: #C2C5AA;
+  --color-button: #C2C5AA;
+  --color-button-hover: #B6AD90;
+  --color-border: #A4AC86;
+  --color-selected: #C2C5AA;
+  --color-selected-border: #582F0E;
+  --color-focus: #F7F4EC;
+  --color-divider: #656D4A;
+  --color-accent: #A68A64;
+  --body-font: Arial, Helvetica, sans-serif;
+  --heading-font: "Source Serif 4", Georgia, serif;
+}
+
+/* Base text and page layout start with a small screen. */
+html {
+  background: var(--color-bg);
+}
+
+body {
+  width: 92%;
+  margin: 0 auto;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-family: var(--body-font);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  color: var(--color-heading);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 {
+  margin-top: 1.5rem;
+  font-size: 2rem;
+}
+
+h2 {
+  margin-top: 1.5rem;
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+/* The skip link stays out of the way until it receives keyboard focus. */
+.skip-link {
+  position: absolute;
+  left: -10000px;
+  top: 0;
+  padding: 0.75rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  z-index: 1;
+}
+
+/* Header and navigation use plain text links with large touch areas. */
+header {
+  padding: 1rem 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.site-name {
+  margin: 0 0 0.5rem;
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav li {
+  margin: 0 0.5rem 0 0;
+}
+
+nav a {
+  display: block;
+  min-height: 48px;
+  padding: 0.65rem 0.75rem;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+nav a[aria-current="page"] {
+  font-weight: bold;
+  text-decoration-thickness: 3px;
+}
+
+/* Main content and sections use space and thin rules instead of cards. */
+main {
+  padding: 0.5rem 0 2rem;
+}
+
+main section {
+  padding: 0.5rem 0 1rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+/* Fieldsets group each question and separate it from the next one. */
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 0;
+  background: var(--color-surface);
+  border: 0;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+legend {
+  padding: 0;
+  font-weight: bold;
+}
+
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.choice-group label {
+  display: flex;
+  flex: 1 1 9rem;
+  align-items: center;
+  min-height: 48px;
+  margin: 0 8px 8px 0;
+  cursor: pointer;
+}
+
+.choice-group input[type="radio"] {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 1.5rem;
+  margin: 0 0.6rem 0 0.25rem;
+  accent-color: var(--color-button);
+}
+
+.choice-group label span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.choice-group input[type="radio"]:checked + span {
+  border: 3px solid var(--color-selected-border);
+  background: var(--color-selected);
+  color: var(--color-bg);
+  font-weight: bold;
+}
+
+.choice-group input[type="radio"]:checked + span::after {
+  content: "✓";
+  margin-left: auto;
+  padding-left: 0.5rem;
+  color: var(--color-bg);
+}
+
+/* Notes and buttons are large enough to use with a steady, slow touch. */
+.form-field {
+  margin: 1rem 0;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: bold;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 7rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+}
+
+button {
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--color-button);
+  border-radius: 5px;
+  color: var(--color-bg);
+  background: var(--color-button);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover,
+button:active {
+  border-color: var(--color-button-hover);
+  background: var(--color-button-hover);
+  color: var(--color-bg);
+}
+
+#save-status,
+#history-status {
+  min-height: 1.5em;
+  margin-top: 0.75rem;
+}
+
+/* Keyboard users get a thick, high-contrast focus outline. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* The table can scroll sideways on narrow screens while keeping its headings. */
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 0.5rem 0;
+  text-align: left;
+  font-weight: bold;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Error text stays light and uses a warm accent border for emphasis. */
+.error-message {
+  color: var(--color-text);
+  font-weight: bold;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--color-accent);
+}
+
+/* Footer rule and spacing finish the notebook-like page. */
+footer {
+  padding: 1rem 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-divider);
+}
+
+/* Tablet layout gives the page more room and keeps navigation on one row. */
+@media (min-width: 768px) {
+  body {
+    width: 88%;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-name {
+    margin: 0 1rem 0 0;
+  }
+
+  main {
+    padding-top: 1rem;
+  }
+}
+
+/* Desktop layout narrows the reading area and lays out choices in columns. */
+@media (min-width: 1024px) {
+  body {
+    width: 80%;
+  }
+
+  .choice-group label {
+    flex: 0 1 12rem;
+  }
+}
+
+/* Reduced-motion preference is respected; this design does not animate. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
