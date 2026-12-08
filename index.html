@@ -23,7 +23,7 @@
           <li><a href="index.html" aria-current="page">Log Today</a></li>
           <li><a href="history.html">My History</a></li>
           <li><a href="about.html">About ET</a></li>
-          <li><a href="settings.html">Settings</a></li>
+          <li><a href="settings.html" class="settings-link" title="Settings"><svg class="icon" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="visually-hidden">Settings</span></a></li>
         </ul>
       </nav>
     </div>
@@ -31,15 +31,21 @@
   <main class="container" id="main-content">
     <h1>Log Today</h1>
     <p class="page-intro">A quick daily check-in for your own tracking.</p>
-    <p id="entry-date" class="entry-date"><time id="entry-date-value" datetime="2026-12-08">Tuesday, December 8, 2026</time></p>
+    <div class="date-picker">
+      <p id="entry-date" class="entry-date"><span class="date-label">Entry for</span> <time id="entry-date-value" datetime=""></time></p>
+      <p class="date-other">
+        <label for="date-input">Change the date</label>
+        <input type="date" id="date-input">
+      </p>
+    </div>
     <p id="entry-state" class="entry-state">Checking for today’s saved entry…</p>
     <noscript><p class="error-message">Error: Turn on JavaScript to save entries in this browser.</p></noscript>
     <form id="daily-entry-form" novalidate>
       <p class="hint">Choose one answer for each question. Notes are optional.</p>
       <p id="form-error" class="error-message" aria-live="polite" aria-atomic="true" hidden></p>
       <fieldset id="tremor-fieldset" tabindex="-1">
-        <legend>How shaky are your hands today?</legend>
-        <p class="hint">Choose the level that feels closest to your experience today.</p>
+        <legend>How shaky were your hands?</legend>
+        <p class="hint">Choose the level that feels closest to how the day went.</p>
         <div class="choice-group choice-group-five">
           <label><input type="radio" name="tremor" value="1" required><span><span class="scale-number">1</span> <span class="scale-word">Very mild</span></span></label>
           <label><input type="radio" name="tremor" value="2"><span><span class="scale-number">2</span> <span class="scale-word">Mild</span></span></label>
@@ -74,7 +80,7 @@
         </div>
       </fieldset>
       <fieldset tabindex="-1">
-        <legend>Did you take your medication today?</legend>
+        <legend>Did you take your medication?</legend>
         <div class="choice-group choice-group-three">
           <label><input type="radio" name="medication" value="yes" required><span>Yes</span></label>
           <label><input type="radio" name="medication" value="no"><span>No</span></label>

@@ -48,16 +48,12 @@ body {
   background: var(--color-accent);
 }
 
+/* Every page uses the same width, wide enough for the History table. */
 .container {
   width: 100%;
-  max-width: 720px;
+  max-width: 880px;
   margin: 0 auto;
   padding: 0 20px;
-}
-
-/* The History page is wider so the table fits without sideways scrolling. */
-.container-wide {
-  max-width: 960px;
 }
 
 h1,
@@ -133,15 +129,19 @@ header .container {
   display: block;
   width: 36px;
   height: 36px;
+  /* A thin frame so the logo's square shows on the header color. */
+  border: 1px solid var(--color-divider);
+  border-radius: 9px;
 }
 
+/* On phones the links sit under the site name, lined up on the left. */
 nav ul {
   display: flex;
   flex-wrap: wrap;
-  margin: 0;
+  margin: 0 0 0 -0.45rem;
   padding: 0;
   list-style: none;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 nav li {
@@ -152,7 +152,7 @@ nav a {
   display: flex;
   align-items: center;
   min-height: 48px;
-  padding: 0.5rem 0.6rem;
+  padding: 0.5rem 0.45rem;
   color: var(--color-link);
   text-decoration: underline;
 }
@@ -167,6 +167,31 @@ nav a[aria-current="page"] {
   text-decoration-thickness: 3px;
 }
 
+/* Settings is a gear icon (from the Lucide icon set). The hidden word "Settings" is read by screen readers. */
+.settings-link {
+  justify-content: center;
+  min-width: 48px;
+}
+
+.settings-link .icon {
+  display: block;
+}
+
+nav a.settings-link[aria-current="page"] {
+  color: var(--color-accent);
+  box-shadow: inset 0 -3px 0 var(--color-accent);
+}
+
+/* Hides text on screen but keeps it for screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Main content and sections use space and thin rules instead of cards. */
 main {
   padding-bottom: 3rem;
@@ -178,10 +203,38 @@ main {
 }
 
 .entry-date {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.75rem;
   font-size: 1.25rem;
   font-weight: bold;
   color: var(--color-text);
+}
+
+.date-label {
+  display: block;
+  font-size: 16px;
+  font-weight: normal;
+  color: var(--color-muted);
+}
+
+.date-other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0;
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+input[type="date"] {
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  color-scheme: dark;
 }
 
 /* A small boxed note shows whether today is already saved. */
@@ -491,6 +544,12 @@ tbody th {
   color: var(--color-muted);
 }
 
+/* The "Add sample entries" offer inside the empty table. */
+.sample-text {
+  margin: 1rem 0 0.5rem;
+  color: var(--color-muted);
+}
+
 /* The status message and Undo button sit together above the table. */
 .status-area {
   display: flex;
@@ -539,6 +598,30 @@ tbody th {
 td .secondary-button,
 td .danger-button {
   margin: 0 8px 8px 0;
+}
+
+/* ---------- About page ---------- */
+
+/* Readable line length for longer paragraphs. */
+#main-content p,
+#main-content li {
+  max-width: 65ch;
+}
+
+.plain-list,
+.sources {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.plain-list li,
+.sources li {
+  margin-bottom: 0.5rem;
+}
+
+.sources {
+  font-size: 16px;
+  color: var(--color-muted);
 }
 
 /* ---------- Settings page ---------- */
@@ -614,6 +697,15 @@ footer p {
 @media (min-width: 768px) {
   header .container {
     flex-wrap: nowrap;
+  }
+
+  nav ul {
+    margin: 0;
+    justify-content: flex-end;
+  }
+
+  nav a {
+    padding: 0.5rem 0.6rem;
   }
 
   h1 {

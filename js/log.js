@@ -6,24 +6,41 @@ var formError = document.getElementById("form-error");
 var saveStatus = document.getElementById("save-status");
 var notesField = document.getElementById("notes");
 var radioGroups = ["tremor", "caffeine", "sleep", "stress", "medication"];
+var dateInput = document.getElementById("date-input");
 
-// Show the date in a friendly format and keep its machine-readable value.
-function showEntryDate(dateString) {
+// The date the form is showing. It starts as today and changes when the user picks a date.
+var selectedDate = getTodayDate();
+
+// Turn "YYYY-MM-DD" into words, like "Tuesday, December 8, 2026".
+function formatFriendlyDate(dateString) {
   var dateParts = dateString.split("-");
   var localDate = new Date(
     Number(dateParts[0]),
     Number(dateParts[1]) - 1,
     Number(dateParts[2])
   );
-  var friendlyDate = new Intl.DateTimeFormat(undefined, {
+
+  return new Intl.DateTimeFormat(undefined, {
     weekday: "long",
     month: "long",
     day: "numeric",
     year: "numeric"
   }).format(localDate);
+}
 
+// Words used in messages: "today's entry" or "the entry for Monday, December 7".
+function entryName(dateString) {
+  if (dateString === getTodayDate()) {
+    return "today's entry";
+  }
+
+  return "the entry for " + formatFriendlyDate(dateString);
+}
+
+// Show the date in a friendly format and keep its machine-readable value.
+function showEntryDate(dateString) {
   entryDateElement.setAttribute("datetime", dateString);
-  entryDateElement.textContent = friendlyDate;
+  entryDateElement.textContent = formatFriendlyDate(dateString);
 }
 
 // Find the selected value in one radio group.
@@ -130,32 +147,60 @@ function showMissingQuestionsError(missingQuestions) {
   firstMissingFieldset.focus();
 }
 
-// Load today's saved choices into the form when an entry already exists.
-function loadTodayEntry(todayDate) {
+// Uncheck every answer and empty the notes box.
+function clearForm() {
+  var radios = entryForm.querySelectorAll('input[type="radio"]');
+
+  for (var index = 0; index < radios.length; index += 1) {
+    radios[index].checked = false;
+  }
+
+  notesField.value = "";
+}
+
+// Put the chosen date in the date box, and stop future dates from being picked.
+function updateDateInput(dateString) {
+  dateInput.value = dateString;
+  dateInput.max = getTodayDate();
+}
+
+// Show the chosen date and load that day's saved answers, if there are any.
+function loadEntryForDate(dateString) {
+  selectedDate = dateString;
+  clearForm();
+  clearFormError();
+  showSaveStatus("", false);
+  showEntryDate(dateString);
+  updateDateInput(dateString);
+
   if (!isStorageAvailable()) {
     showEntryState("Error: Entries can’t be saved in this browser.", true);
     return;
   }
 
-  var todayEntry = getEntryByDate(todayDate);
+  var savedEntry = getEntryByDate(dateString);
 
-  if (!todayEntry) {
-    showEntryState("No entry saved for today yet.", false);
+  if (!savedEntry) {
+    if (dateString === getTodayDate()) {
+      showEntryState("No entry saved for today yet.", false);
+    } else {
+      showEntryState("No entry saved for this day yet.", false);
+    }
     return;
   }
 
-  selectSavedValue("tremor", todayEntry.tremor);
-  selectSavedValue("caffeine", todayEntry.caffeine);
-  selectSavedValue("sleep", todayEntry.sleep);
-  selectSavedValue("stress", todayEntry.stress);
-  selectSavedValue("medication", todayEntry.medication);
+  selectSavedValue("tremor", savedEntry.tremor);
+  selectSavedValue("caffeine", savedEntry.caffeine);
+  selectSavedValue("sleep", savedEntry.sleep);
+  selectSavedValue("stress", savedEntry.stress);
+  selectSavedValue("medication", savedEntry.medication);
 
-  if (typeof todayEntry.notes === "string") {
-    notesField.value = todayEntry.notes;
+  if (typeof savedEntry.notes === "string") {
+    notesField.value = savedEntry.notes;
   }
 
   showEntryState(
-    "You already saved today's entry. You can change it and save again.",
+    "You already saved this day. You can change the answers and save again.",
     false
   );
 }
@@ -186,12 +231,9 @@ function handleFormSubmit(event) {
     return;
   }
 
-  var todayDate = getTodayDate();
-  showEntryDate(todayDate);
-
-  var existingEntry = getEntryByDate(todayDate);
+  var existingEntry = getEntryByDate(selectedDate);
   var isUpdate = existingEntry !== null;
-  var entry = makeEntry(todayDate);
+  var entry = makeEntry(selectedDate);
 
   if (!saveEntry(entry)) {
     showSaveStatus(
@@ -202,14 +244,14 @@ function handleFormSubmit(event) {
   }
 
   showEntryState(
-    "You already saved today's entry. You can change it and save again.",
+    "You already saved this day. You can change the answers and save again.",
     false
   );
 
   if (isUpdate) {
-    showSaveStatus("Updated today's entry.", false);
+    showSaveStatus("Updated " + entryName(selectedDate) + ".", false);
   } else {
-    showSaveStatus("Saved today's entry.", false);
+    showSaveStatus("Saved " + entryName(selectedDate) + ".", false);
   }
 }
 
@@ -220,13 +262,18 @@ function handleRadioChange(event) {
   }
 }
 
-// Set today's date, load saved answers, and connect the form events.
+// Load today's answers and connect the form and the date box.
 if (entryForm) {
-  var todayDate = getTodayDate();
-  showEntryDate(todayDate);
-  loadTodayEntry(todayDate);
+  loadEntryForDate(getTodayDate());
 
   entryForm.addEventListener("submit", handleFormSubmit);
   entryForm.addEventListener("change", handleRadioChange);
   entryForm.addEventListener("input", handleRadioChange);
+
+  // The date box only loads a day that is not in the future.
+  dateInput.addEventListener("change", function () {
+    if (dateInput.value !== "" && dateInput.value <= getTodayDate()) {
+      loadEntryForDate(dateInput.value);
+    }
+  });
 }

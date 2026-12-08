@@ -190,6 +190,20 @@ function fillTable(entries, numberOfDays) {
     logLink.textContent = "Log today's check-in";
     emptyCell.appendChild(logLink);
 
+    // Offer sample data so people can see how the page works.
+    var sampleText = document.createElement("p");
+    sampleText.className = "sample-text";
+    sampleText.textContent = "Want to see how this page looks with data first?";
+
+    var sampleButton = document.createElement("button");
+    sampleButton.type = "button";
+    sampleButton.className = "secondary-button";
+    sampleButton.textContent = "Add sample entries";
+    sampleButton.addEventListener("click", addSampleEntries);
+
+    emptyCell.appendChild(sampleText);
+    emptyCell.appendChild(sampleButton);
+
     emptyRow.appendChild(emptyCell);
     entriesBody.appendChild(emptyRow);
     return;
@@ -313,6 +327,60 @@ function undoDelete() {
   if (restoredButton) {
     restoredButton.focus();
   }
+}
+
+// Sample entries for the last 13 days (not today), so the chart and table can be seen.
+// Each row is: days ago, tremor, caffeine, sleep, stress, medication.
+// Two days are left out on purpose to show what a missed day looks like.
+var SAMPLE_DAYS = [
+  [13, 2, "none", "good", "low", "yes"],
+  [12, 3, "some", "okay", "medium", "yes"],
+  [11, 3, "some", "okay", "medium", "yes"],
+  [10, 4, "lots", "poor", "high", "no"],
+  [8, 2, "none", "good", "low", "yes"],
+  [7, 2, "some", "good", "low", "yes"],
+  [6, 3, "some", "okay", "medium", "yes"],
+  [4, 5, "lots", "poor", "high", "no"],
+  [3, 4, "lots", "poor", "high", "yes"],
+  [2, 3, "some", "okay", "medium", "yes"],
+  [1, 2, "none", "good", "low", "yes"]
+];
+
+// Add the sample entries, but never replace a real entry on the same date.
+function addSampleEntries() {
+  var today = toLocalDate(getTodayDate());
+  var addedCount = 0;
+
+  for (var index = 0; index < SAMPLE_DAYS.length; index += 1) {
+    var row = SAMPLE_DAYS[index];
+    var day = new Date(today.getFullYear(), today.getMonth(), today.getDate() - row[0]);
+    var date = toDateString(day);
+
+    if (getEntryByDate(date) === null) {
+      var saved = saveEntry({
+        date: date,
+        tremor: row[1],
+        caffeine: row[2],
+        sleep: row[3],
+        stress: row[4],
+        medication: row[5],
+        notes: "Sample entry"
+      });
+
+      if (saved) {
+        addedCount += 1;
+      }
+    }
+  }
+
+  // Show 14 days so all the sample entries are visible.
+  rangeFieldset.querySelector('input[value="14"]').checked = true;
+  renderHistory();
+  showStatus("Added " + addedCount + " sample entries. To remove them, use Delete all entries in Settings.", false);
+
+  // The button is gone now, so move focus to the chart summary.
+  chartSummary.setAttribute("tabindex", "-1");
+  chartSummary.focus();
 }
 
 // Show a status message (announced by the aria-live region).
