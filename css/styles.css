@@ -248,6 +248,7 @@ fieldset > p,
 }
 
 .choice-group label > span {
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
   display: flex;
   align-items: center;
   min-height: 56px;
@@ -325,6 +326,7 @@ textarea:hover {
 
 button {
   min-height: 48px;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
   padding: 0.7rem 1rem;
   border: 2px solid var(--color-button);
   border-radius: 6px;
@@ -486,7 +488,7 @@ tbody th {
   margin-bottom: 0.5rem;
 }
 
-.status-area #history-status {
+.status-area p {
   margin: 0;
 }
 
@@ -527,6 +529,55 @@ td .danger-button {
   margin: 0 8px 8px 0;
 }
 
+/* ---------- Settings page ---------- */
+
+.settings-status {
+  min-height: 1.5em;
+  margin-top: 1rem;
+}
+
+/* Inside a section, the last question doesn't need its own line (the section has one). */
+section fieldset:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.clear-area {
+  margin-bottom: 1rem;
+}
+
+.clear-area .danger-button,
+.clear-area .secondary-button {
+  margin: 0 8px 8px 0;
+}
+
+/* "Larger text" setting: bigger base text, and small text grows too. */
+html.large-text {
+  font-size: 120%;
+}
+
+html.large-text body {
+  font-size: 22px;
+}
+
+html.large-text .hint,
+html.large-text .entry-state,
+html.large-text .scale-word,
+html.large-text .chart-label,
+html.large-text footer p {
+  font-size: 19px;
+}
+
+html.large-text .chart-value {
+  font-size: 18px;
+}
+
+/* "Reduce motion" setting and the device setting both turn off transitions. */
+html.reduce-motion * {
+  transition: none !important;
+}
+
 /* Footer rule and spacing finish the notebook-like page. */
 footer {
   padding: 1.25rem 0;
@@ -565,7 +616,7 @@ footer p {
 
 /* Reduced-motion preference is respected; this design does not animate. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  * {
+    transition: none !important;
   }
 }
