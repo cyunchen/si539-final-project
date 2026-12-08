@@ -28,9 +28,13 @@
   <main class="container" id="main-content">
     <h1>Log Today</h1>
     <p>A quick daily check-in for your own tracking.</p>
-    <form id="daily-entry-form">
+    <p id="entry-date">Entry date: <time id="entry-date-value" datetime="2026-12-08">Tuesday, December 8, 2026</time></p>
+    <p id="entry-state">Checking for today’s saved entry…</p>
+    <noscript><p class="error-message">Error: Turn on JavaScript to save entries in this browser.</p></noscript>
+    <form id="daily-entry-form" novalidate>
       <p>Choose one answer for each question. Notes are optional.</p>
-      <fieldset id="tremor-fieldset">
+      <p id="form-error" class="error-message" aria-live="polite" aria-atomic="true" hidden></p>
+      <fieldset id="tremor-fieldset" tabindex="-1">
         <legend>How shaky are your hands today?</legend>
         <p>Choose the level that feels closest to your experience today.</p>
         <div class="choice-group choice-group-five">
@@ -41,7 +45,7 @@
           <label><input type="radio" name="tremor" value="5"><span>5 — Very strong</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset tabindex="-1">
         <legend>How much caffeine did you have?</legend>
         <p>Choose what feels closest, and use the same personal scale each day.</p>
         <div class="choice-group choice-group-three">
@@ -50,7 +54,7 @@
           <label><input type="radio" name="caffeine" value="lots"><span>A lot</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset tabindex="-1">
         <legend>How was your sleep?</legend>
         <div class="choice-group choice-group-three">
           <label><input type="radio" name="sleep" value="poor" required><span>Poor</span></label>
@@ -58,7 +62,7 @@
           <label><input type="radio" name="sleep" value="good"><span>Good</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset tabindex="-1">
         <legend>How would you describe your stress?</legend>
         <div class="choice-group choice-group-three">
           <label><input type="radio" name="stress" value="low" required><span>Low</span></label>
@@ -66,7 +70,7 @@
           <label><input type="radio" name="stress" value="high"><span>High</span></label>
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset tabindex="-1">
         <legend>Did you take your medication today?</legend>
         <div class="choice-group choice-group-three">
           <label><input type="radio" name="medication" value="yes" required><span>Yes</span></label>
@@ -79,7 +83,7 @@
         <textarea id="notes" name="notes" rows="4"></textarea>
       </div>
       <button class="save-button" type="submit">Save today’s entry</button>
-      <p id="save-status" aria-live="polite"></p>
+      <p id="save-status" aria-live="polite" aria-atomic="true"></p>
     </form>
   </main>
   <footer>

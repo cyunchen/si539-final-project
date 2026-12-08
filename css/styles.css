@@ -281,6 +281,11 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 
+fieldset[tabindex="-1"]:focus {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 /* The table can scroll sideways on narrow screens while keeping its headings. */
 table {
   display: block;
