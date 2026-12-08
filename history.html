@@ -6,7 +6,7 @@
   <title>My History | Steady Log</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/storage.js" defer></script>
   <script src="js/history.js" defer></script>
@@ -14,7 +14,7 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
-    <div class="container">
+    <div class="container container-wide">
       <p class="site-name">Steady Log</p>
       <nav aria-label="Main navigation">
         <ul>
@@ -25,9 +25,9 @@
       </nav>
     </div>
   </header>
-  <main class="container" id="main-content">
+  <main class="container container-wide" id="main-content">
     <h1>My History</h1>
-    <p>Review your recent check-ins.</p>
+    <p class="page-intro">Review your recent check-ins. Your entries stay in this browser.</p>
     <fieldset id="history-range">
       <legend>Choose a date range</legend>
       <div class="choice-group choice-group-two">
@@ -37,11 +37,16 @@
     </fieldset>
     <section aria-labelledby="chart-heading">
       <h2 id="chart-heading">Tremor levels at a glance</h2>
-      <p id="chart-summary">Your chart summary will appear here.</p>
+      <p id="chart-summary" class="chart-summary" aria-live="polite">Your chart summary will appear here.</p>
       <div id="history-chart" aria-hidden="true"></div>
     </section>
     <section aria-labelledby="entries-heading">
       <h2 id="entries-heading">Daily entries</h2>
+      <div class="status-area">
+        <p id="history-status" aria-live="polite"></p>
+        <button id="undo-button" class="secondary-button" type="button" hidden>Undo</button>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="entries-heading">
       <table>
         <caption>Daily check-ins in the selected date range</caption>
         <thead>
@@ -60,11 +65,11 @@
           <tr><td colspan="8">Your saved entries will appear here.</td></tr>
         </tbody>
       </table>
+      </div>
     </section>
-    <p id="history-status" aria-live="polite"></p>
   </main>
   <footer>
-    <div class="container">
+    <div class="container container-wide">
       <p>Steady Log — a personal tracking project.</p>
     </div>
   </footer>

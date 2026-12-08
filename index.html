@@ -6,7 +6,7 @@
   <title>Log Today | Steady Log</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/storage.js" defer></script>
   <script src="js/log.js" defer></script>
@@ -27,27 +27,27 @@
   </header>
   <main class="container" id="main-content">
     <h1>Log Today</h1>
-    <p>A quick daily check-in for your own tracking.</p>
-    <p id="entry-date">Entry date: <time id="entry-date-value" datetime="2026-12-08">Tuesday, December 8, 2026</time></p>
-    <p id="entry-state">Checking for today’s saved entry…</p>
+    <p class="page-intro">A quick daily check-in for your own tracking.</p>
+    <p id="entry-date" class="entry-date"><time id="entry-date-value" datetime="2026-12-08">Tuesday, December 8, 2026</time></p>
+    <p id="entry-state" class="entry-state">Checking for today’s saved entry…</p>
     <noscript><p class="error-message">Error: Turn on JavaScript to save entries in this browser.</p></noscript>
     <form id="daily-entry-form" novalidate>
-      <p>Choose one answer for each question. Notes are optional.</p>
+      <p class="hint">Choose one answer for each question. Notes are optional.</p>
       <p id="form-error" class="error-message" aria-live="polite" aria-atomic="true" hidden></p>
       <fieldset id="tremor-fieldset" tabindex="-1">
         <legend>How shaky are your hands today?</legend>
-        <p>Choose the level that feels closest to your experience today.</p>
+        <p class="hint">Choose the level that feels closest to your experience today.</p>
         <div class="choice-group choice-group-five">
-          <label><input type="radio" name="tremor" value="1" required><span>1 — Very mild</span></label>
-          <label><input type="radio" name="tremor" value="2"><span>2 — Mild</span></label>
-          <label><input type="radio" name="tremor" value="3"><span>3 — Moderate</span></label>
-          <label><input type="radio" name="tremor" value="4"><span>4 — Strong</span></label>
-          <label><input type="radio" name="tremor" value="5"><span>5 — Very strong</span></label>
+          <label><input type="radio" name="tremor" value="1" required><span><span class="scale-number">1</span> <span class="scale-word">Very mild</span></span></label>
+          <label><input type="radio" name="tremor" value="2"><span><span class="scale-number">2</span> <span class="scale-word">Mild</span></span></label>
+          <label><input type="radio" name="tremor" value="3"><span><span class="scale-number">3</span> <span class="scale-word">Moderate</span></span></label>
+          <label><input type="radio" name="tremor" value="4"><span><span class="scale-number">4</span> <span class="scale-word">Strong</span></span></label>
+          <label><input type="radio" name="tremor" value="5"><span><span class="scale-number">5</span> <span class="scale-word">Very strong</span></span></label>
         </div>
       </fieldset>
       <fieldset tabindex="-1">
         <legend>How much caffeine did you have?</legend>
-        <p>Choose what feels closest, and use the same personal scale each day.</p>
+        <p class="hint">Choose what feels closest, and use the same personal scale each day.</p>
         <div class="choice-group choice-group-three">
           <label><input type="radio" name="caffeine" value="none" required><span>None</span></label>
           <label><input type="radio" name="caffeine" value="some"><span>A little</span></label>

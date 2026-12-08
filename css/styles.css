@@ -5,6 +5,7 @@
   --color-surface: #333D29;
   --color-text: #F7F4EC;
   --color-heading: #C2C5AA;
+  --color-muted: #C2C5AA;
   --color-link: #C2C5AA;
   --color-button: #C2C5AA;
   --color-button-hover: #B6AD90;
@@ -14,7 +15,8 @@
   --color-focus: #F7F4EC;
   --color-divider: #656D4A;
   --color-accent: #A68A64;
-  --body-font: Arial, Helvetica, sans-serif;
+  /* Atkinson Hyperlegible was designed for low-vision readers: clear, easy-to-tell-apart letters. */
+  --body-font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
   --heading-font: "Source Serif 4", Georgia, serif;
 }
 
@@ -25,6 +27,8 @@
 
 html {
   background: var(--color-bg);
+  /* Browser parts (scrollbar, text selection, cursor) use the site colors too. */
+  scrollbar-color: var(--color-divider) var(--color-bg);
 }
 
 body {
@@ -34,7 +38,13 @@ body {
   background: var(--color-bg);
   font-family: var(--body-font);
   font-size: 18px;
-  line-height: 1.5;
+  line-height: 1.55;
+  caret-color: var(--color-text);
+}
+
+::selection {
+  color: var(--color-bg);
+  background: var(--color-heading);
 }
 
 .container {
@@ -44,27 +54,37 @@ body {
   padding: 0 20px;
 }
 
+/* The History page is wider so the table fits without sideways scrolling. */
+.container-wide {
+  max-width: 960px;
+}
+
 h1,
 h2,
 h3 {
   font-family: var(--heading-font);
   color: var(--color-heading);
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 h1 {
-  margin-top: 1.5rem;
-  font-size: 2rem;
+  margin: 2.5rem 0 0.5rem;
+  font-size: 2.5rem;
 }
 
 h2 {
-  margin-top: 1.5rem;
+  margin: 2.5rem 0 0.75rem;
   font-size: 1.5rem;
 }
 
 p {
   margin: 0 0 1rem;
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.2em;
 }
 
 /* The skip link stays out of the way until it receives keyboard focus. */
@@ -124,18 +144,44 @@ nav a {
   padding: 0.5rem 0.6rem;
   color: var(--color-link);
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+}
+
+nav a:hover {
+  color: var(--color-text);
 }
 
 nav a[aria-current="page"] {
+  color: var(--color-text);
   font-weight: bold;
   text-decoration-thickness: 3px;
 }
 
 /* Main content and sections use space and thin rules instead of cards. */
 main {
-  padding-top: 0.5rem;
-  padding-bottom: 2rem;
+  padding-bottom: 3rem;
+}
+
+.page-intro {
+  margin-bottom: 2rem;
+  color: var(--color-muted);
+}
+
+.entry-date {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-text);
+}
+
+/* A small boxed note shows whether today is already saved. */
+.entry-state {
+  display: inline-block;
+  margin: 0.5rem 0 2rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-divider);
+  border-radius: 4px;
+  font-size: 16px;
+  color: var(--color-muted);
 }
 
 main section {
@@ -147,8 +193,8 @@ main section {
 /* Fieldsets group each question and separate it from the next one. */
 fieldset {
   min-width: 0;
-  margin: 0 0 28px;
-  padding: 0 0 24px;
+  margin: 0 0 32px;
+  padding: 0 0 32px;
   border: 0;
   border-bottom: 1px solid var(--color-divider);
 }
@@ -156,54 +202,68 @@ fieldset {
 legend {
   float: left;
   width: 100%;
-  margin-bottom: 12px;
+  margin-bottom: 0.5rem;
   padding: 0;
+  font-size: 1.2rem;
   font-weight: bold;
-  color: var(--color-heading);
+  color: var(--color-text);
+}
+
+/* Anything after the floated legend starts on a new line below it. */
+fieldset > p,
+.choice-group {
+  clear: both;
+}
+
+.hint {
+  margin-bottom: 1rem;
+  font-size: 16px;
+  color: var(--color-muted);
 }
 
 .choice-group {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 10px;
+  padding-top: 0.5rem;
 }
 
 .choice-group label {
   position: relative;
   display: block;
-  min-height: 52px;
+  min-height: 56px;
   cursor: pointer;
 }
 
 .choice-group input[type="radio"] {
   position: absolute;
   top: 50%;
-  left: 12px;
+  left: 14px;
   z-index: 1;
   width: 1.5rem;
   height: 1.5rem;
   margin: -0.75rem 0 0;
-  accent-color: var(--color-button);
+  accent-color: var(--color-selected-border);
+  cursor: pointer;
 }
 
-.choice-group label span {
+.choice-group label > span {
   display: flex;
   align-items: center;
-  min-height: 52px;
-  padding: 0.5rem 0.75rem 0.5rem 3rem;
+  min-height: 56px;
+  padding: 0.5rem 0.75rem 0.5rem 3.1rem;
   background: var(--color-bg);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-divider);
+  border-radius: 6px;
 }
 
-.choice-group-three,
-.choice-group-two {
-  grid-template-columns: repeat(2, 1fr);
+/* Hover gives a gentle hint before choosing. */
+.choice-group label:hover > span {
+  border-color: var(--color-border);
+  background: var(--color-surface);
 }
 
-.choice-group-five {
-  grid-template-columns: repeat(2, 1fr);
-}
-
+/* Selected answer: light background, dark text, thick brown border, bold text. */
 .choice-group input[type="radio"]:checked + span {
   border: 3px solid var(--color-selected-border);
   background: var(--color-selected);
@@ -211,21 +271,39 @@ legend {
   font-weight: bold;
 }
 
-.choice-group input[type="radio"]:checked + span::after {
-  content: "✓";
-  margin-left: auto;
-  padding-left: 0.5rem;
-  color: var(--color-bg);
+/* Tremor scale: the radio sits at the top, the big number and word stack below it. */
+.choice-group-five label > span {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 104px;
+  padding: 2.6rem 0.75rem 0.75rem;
+}
+
+.choice-group-five input[type="radio"] {
+  top: 14px;
+  margin-top: 0;
+}
+
+.scale-number {
+  font-family: var(--heading-font);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.scale-word {
+  font-size: 16px;
 }
 
 /* Notes and buttons are large enough to use with a steady, slow touch. */
 .form-field {
-  margin: 1rem 0;
+  margin: 0 0 1.5rem;
 }
 
 .form-field label {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
   font-weight: bold;
 }
 
@@ -234,21 +312,26 @@ textarea {
   width: 100%;
   min-height: 7rem;
   padding: 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border: 2px solid var(--color-divider);
+  border-radius: 6px;
   color: var(--color-text);
   background: var(--color-surface);
   font: inherit;
+}
+
+textarea:hover {
+  border-color: var(--color-border);
 }
 
 button {
   min-height: 48px;
   padding: 0.7rem 1rem;
   border: 2px solid var(--color-button);
-  border-radius: 5px;
+  border-radius: 6px;
   color: var(--color-bg);
   background: var(--color-button);
   font: inherit;
+  font-weight: bold;
   cursor: pointer;
 }
 
@@ -259,17 +342,22 @@ button:active {
   color: var(--color-bg);
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .save-button {
   width: 100%;
-  min-height: 52px;
-  padding: 14px 28px;
+  min-height: 56px;
+  padding: 14px 32px;
   font-size: 18px;
 }
 
 #save-status,
 #history-status {
   min-height: 1.5em;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 /* Keyboard users get a thick, high-contrast focus outline. */
@@ -283,15 +371,21 @@ textarea:focus-visible {
 
 fieldset[tabindex="-1"]:focus {
   outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
+  outline-offset: 6px;
 }
 
 /* The table can scroll sideways on narrow screens while keeping its headings. */
-table {
-  display: block;
+/* The table sits in a box that scrolls sideways on small screens. */
+.table-wrap {
   width: 100%;
   overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
 caption {
@@ -302,18 +396,135 @@ caption {
 
 th,
 td {
-  padding: 0.5rem;
-  border: 1px solid var(--color-border);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-divider);
   text-align: left;
   vertical-align: top;
 }
 
-/* Error text stays light and uses a warm accent border for emphasis. */
+thead th {
+  color: var(--color-heading);
+  background: var(--color-surface);
+}
+
+tbody th {
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Error text is a full boxed note with a warm border, starting with "Error:". */
 .error-message {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-accent);
+  border-radius: 6px;
   color: var(--color-text);
   font-weight: bold;
-  padding-left: 0.75rem;
-  border-left: 4px solid var(--color-accent);
+}
+
+/* ---------- History page ---------- */
+
+.chart-summary {
+  color: var(--color-text);
+}
+
+/* Each day is one column: the number on top, the bar, then the day label. */
+#history-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 230px;
+  margin-top: 1.5rem;
+}
+
+.chart-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 0 3px;
+}
+
+.chart-value {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-bar {
+  display: block;
+  width: 100%;
+  max-width: 44px;
+  background: var(--color-border);
+  border-radius: 3px 3px 0 0;
+}
+
+/* A day with no entry shows a dashed line instead of a bar. */
+.chart-bar-empty {
+  height: 0;
+  border-top: 2px dashed var(--color-divider);
+  background: none;
+}
+
+.chart-label {
+  align-self: stretch;
+  margin: 0 -3px;
+  padding-top: 6px;
+  border-top: 1px solid var(--color-divider);
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* The status message and Undo button sit together above the table. */
+.status-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.5rem;
+}
+
+.status-area #history-status {
+  margin: 0;
+}
+
+/* Outline buttons for less important actions (Delete, Cancel, Undo). */
+.secondary-button {
+  color: var(--color-text);
+  background: transparent;
+  border: 2px solid var(--color-border);
+}
+
+.secondary-button:hover,
+.secondary-button:active {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-text);
+}
+
+/* The final "Yes, delete" button uses the warm accent so it stands apart. */
+.danger-button {
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.danger-button:hover,
+.danger-button:active {
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
+}
+
+.confirm-question {
+  margin: 0 0 0.5rem;
+  font-weight: bold;
+}
+
+td .secondary-button,
+td .danger-button {
+  margin: 0 8px 8px 0;
 }
 
 /* Footer rule and spacing finish the notebook-like page. */
@@ -326,6 +537,7 @@ footer {
 footer p {
   margin: 0;
   font-size: 16px;
+  color: var(--color-muted);
 }
 
 /* Tablet layout gives the page more room and keeps navigation on one row. */
@@ -334,8 +546,8 @@ footer p {
     flex-wrap: nowrap;
   }
 
-  main {
-    padding-top: 1rem;
+  h1 {
+    margin-top: 3rem;
   }
 
   .choice-group-five {
@@ -348,13 +560,6 @@ footer p {
 
   .save-button {
     width: auto;
-  }
-}
-
-/* Desktop layout narrows the reading area and lays out choices in columns. */
-@media (min-width: 1024px) {
-  .choice-group-five {
-    grid-template-columns: repeat(5, 1fr);
   }
 }
 
