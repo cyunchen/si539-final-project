@@ -19,18 +19,29 @@
 }
 
 /* Base text and page layout start with a small screen. */
+* {
+  box-sizing: border-box;
+}
+
 html {
   background: var(--color-bg);
 }
 
 body {
-  width: 92%;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
   color: var(--color-text);
   background: var(--color-bg);
   font-family: var(--body-font);
   font-size: 18px;
   line-height: 1.5;
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 h1,
@@ -73,13 +84,20 @@ p {
 
 /* Header and navigation use plain text links with large touch areas. */
 header {
-  padding: 1rem 0;
+  padding: 0.35rem 0;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-divider);
 }
 
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
 .site-name {
-  margin: 0 0 0.5rem;
+  margin: 0;
   font-family: var(--heading-font);
   font-size: 1.5rem;
   font-weight: 600;
@@ -92,16 +110,18 @@ nav ul {
   margin: 0;
   padding: 0;
   list-style: none;
+  justify-content: flex-end;
 }
 
 nav li {
-  margin: 0 0.5rem 0 0;
+  margin: 0;
 }
 
 nav a {
-  display: block;
+  display: flex;
+  align-items: center;
   min-height: 48px;
-  padding: 0.65rem 0.75rem;
+  padding: 0.5rem 0.6rem;
   color: var(--color-link);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -114,61 +134,74 @@ nav a[aria-current="page"] {
 
 /* Main content and sections use space and thin rules instead of cards. */
 main {
-  padding: 0.5rem 0 2rem;
+  padding-top: 0.5rem;
+  padding-bottom: 2rem;
 }
 
 main section {
-  padding: 0.5rem 0 1rem;
-  background: var(--color-surface);
+  margin-bottom: 28px;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--color-divider);
 }
 
 /* Fieldsets group each question and separate it from the next one. */
 fieldset {
   min-width: 0;
-  margin: 0;
-  padding: 1rem 0;
-  background: var(--color-surface);
+  margin: 0 0 28px;
+  padding: 0 0 24px;
   border: 0;
   border-bottom: 1px solid var(--color-divider);
 }
 
 legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
   padding: 0;
   font-weight: bold;
+  color: var(--color-heading);
 }
 
 .choice-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
 }
 
 .choice-group label {
-  display: flex;
-  flex: 1 1 9rem;
-  align-items: center;
-  min-height: 48px;
-  margin: 0 8px 8px 0;
+  position: relative;
+  display: block;
+  min-height: 52px;
   cursor: pointer;
 }
 
 .choice-group input[type="radio"] {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  z-index: 1;
   width: 1.5rem;
   height: 1.5rem;
-  flex: 0 0 1.5rem;
-  margin: 0 0.6rem 0 0.25rem;
+  margin: -0.75rem 0 0;
   accent-color: var(--color-button);
 }
 
 .choice-group label span {
   display: flex;
-  flex: 1;
   align-items: center;
-  min-height: 48px;
-  padding: 0.5rem 0.75rem;
-  background: var(--color-surface);
+  min-height: 52px;
+  padding: 0.5rem 0.75rem 0.5rem 3rem;
+  background: var(--color-bg);
   border: 1px solid var(--color-border);
+}
+
+.choice-group-three,
+.choice-group-two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.choice-group-five {
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .choice-group input[type="radio"]:checked + span {
@@ -226,6 +259,13 @@ button:active {
   color: var(--color-bg);
 }
 
+.save-button {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 28px;
+  font-size: 18px;
+}
+
 #save-status,
 #history-status {
   min-height: 1.5em;
@@ -273,40 +313,43 @@ td {
 
 /* Footer rule and spacing finish the notebook-like page. */
 footer {
-  padding: 1rem 0;
+  padding: 1.25rem 0;
   background: var(--color-surface);
   border-top: 1px solid var(--color-divider);
 }
 
+footer p {
+  margin: 0;
+  font-size: 16px;
+}
+
 /* Tablet layout gives the page more room and keeps navigation on one row. */
 @media (min-width: 768px) {
-  body {
-    width: 88%;
-  }
-
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .site-name {
-    margin: 0 1rem 0 0;
+  header .container {
+    flex-wrap: nowrap;
   }
 
   main {
     padding-top: 1rem;
   }
+
+  .choice-group-five {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .choice-group-three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .save-button {
+    width: auto;
+  }
 }
 
 /* Desktop layout narrows the reading area and lays out choices in columns. */
 @media (min-width: 1024px) {
-  body {
-    width: 80%;
-  }
-
-  .choice-group label {
-    flex: 0 1 12rem;
+  .choice-group-five {
+    grid-template-columns: repeat(5, 1fr);
   }
 }
 

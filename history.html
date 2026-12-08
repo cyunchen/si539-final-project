@@ -14,21 +14,23 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
-    <p class="site-name">Steady Log</p>
-    <nav aria-label="Main navigation">
-      <ul>
-        <li><a href="index.html">Log Today</a></li>
-        <li><a href="history.html" aria-current="page">My History</a></li>
-        <li><a href="about.html">About ET</a></li>
-      </ul>
-    </nav>
+    <div class="container">
+      <p class="site-name">Steady Log</p>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Log Today</a></li>
+          <li><a href="history.html" aria-current="page">My History</a></li>
+          <li><a href="about.html">About ET</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
-  <main id="main-content">
+  <main class="container" id="main-content">
     <h1>My History</h1>
     <p>Review your recent check-ins.</p>
     <fieldset id="history-range">
       <legend>Choose a date range</legend>
-      <div class="choice-group">
+      <div class="choice-group choice-group-two">
         <label><input type="radio" name="range" value="7" checked><span>Last 7 days</span></label>
         <label><input type="radio" name="range" value="14"><span>Last 14 days</span></label>
       </div>
@@ -62,7 +64,9 @@
     <p id="history-status" aria-live="polite"></p>
   </main>
   <footer>
-    <p>Steady Log — a personal tracking project.</p>
+    <div class="container">
+      <p>Steady Log — a personal tracking project.</p>
+    </div>
   </footer>
 </body>
 </html>
