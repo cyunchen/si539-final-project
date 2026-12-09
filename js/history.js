@@ -2,6 +2,7 @@
 var rangeFieldset = document.getElementById("history-range");
 var chartSummary = document.getElementById("chart-summary");
 var chartElement = document.getElementById("history-chart");
+var chartLegend = document.getElementById("chart-legend");
 var entriesBody = document.getElementById("history-entries");
 var historyStatus = document.getElementById("history-status");
 var undoButton = document.getElementById("undo-button");
@@ -133,8 +134,10 @@ function showSummary(entries, numberOfDays) {
 }
 
 // Draw a simple bar for each day. Days without an entry show a short dash.
+// Today's bar is brighter, and a dashed line shows the average.
 function drawChart(dates, entries) {
   chartElement.textContent = "";
+  var today = getTodayDate();
 
   for (var index = 0; index < dates.length; index += 1) {
     var date = dates[index];
@@ -142,6 +145,10 @@ function drawChart(dates, entries) {
 
     var column = document.createElement("div");
     column.className = "chart-column";
+
+    if (date === today) {
+      column.classList.add("chart-column-today");
+    }
 
     var value = document.createElement("span");
     value.className = "chart-value";
@@ -159,13 +166,60 @@ function drawChart(dates, entries) {
 
     var label = document.createElement("span");
     label.className = "chart-label";
-    label.textContent = formatWeekday(date) + " " + toLocalDate(date).getDate();
+
+    if (date === today) {
+      label.textContent = "Today";
+    } else {
+      label.textContent = formatWeekday(date) + " " + toLocalDate(date).getDate();
+    }
 
     column.appendChild(value);
     column.appendChild(bar);
     column.appendChild(label);
     chartElement.appendChild(column);
   }
+
+  drawAverageLine(entries);
+}
+
+// Draw a dashed line across the chart at the average tremor level.
+function drawAverageLine(entries) {
+  chartLegend.textContent = "";
+
+  if (entries.length < 2) {
+    return;
+  }
+
+  var total = 0;
+
+  for (var index = 0; index < entries.length; index += 1) {
+    total += entries[index].tremor;
+  }
+
+  var average = total / entries.length;
+
+  // The top of a day label is the bottom of the bars, so measure from there.
+  var firstLabel = chartElement.querySelector(".chart-label");
+  var baseline = firstLabel.offsetTop;
+
+  var line = document.createElement("div");
+  line.className = "chart-average";
+  line.style.top = baseline - (average / 5) * CHART_HEIGHT + "px";
+
+  chartElement.appendChild(line);
+  chartLegend.textContent = "";
+
+  // A small key under the chart explains the dashed line and the bright bar.
+  var averageKey = document.createElement("span");
+  averageKey.className = "legend-item legend-average";
+  averageKey.textContent = "Average " + average.toFixed(1);
+
+  var todayKey = document.createElement("span");
+  todayKey.className = "legend-item legend-today";
+  todayKey.textContent = "Today";
+
+  chartLegend.appendChild(averageKey);
+  chartLegend.appendChild(todayKey);
 }
 
 // Make one table cell with plain text (textContent keeps notes safe).

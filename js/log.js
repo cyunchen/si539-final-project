@@ -28,6 +28,19 @@ function formatFriendlyDate(dateString) {
   }).format(localDate);
 }
 
+// Move a "YYYY-MM-DD" date back or forward by a number of days.
+function addDays(dateString, numberOfDays) {
+  var dateParts = dateString.split("-");
+  var day = new Date(
+    Number(dateParts[0]),
+    Number(dateParts[1]) - 1,
+    Number(dateParts[2]) + numberOfDays
+  );
+  var month = String(day.getMonth() + 1).padStart(2, "0");
+  var dayOfMonth = String(day.getDate()).padStart(2, "0");
+  return day.getFullYear() + "-" + month + "-" + dayOfMonth;
+}
+
 // Words used in messages: "today's entry" or "the entry for Monday, December 7".
 function entryName(dateString) {
   if (dateString === getTodayDate()) {
@@ -79,15 +92,77 @@ function showEntryState(message, isError) {
   }
 }
 
-// Update the save message and apply the error style only when needed.
+// Update the save message. Errors get the error style; a success shows as a card.
 function showSaveStatus(message, isError) {
   saveStatus.textContent = message;
+  saveStatus.classList.remove("error-message");
+  saveStatus.classList.remove("save-card");
 
   if (isError) {
     saveStatus.classList.add("error-message");
-  } else {
-    saveStatus.classList.remove("error-message");
+  } else if (message !== "") {
+    saveStatus.classList.add("save-card");
   }
+}
+
+// Compare the saved tremor level with the 7 days before it, in plain words.
+function compareWithLastWeek(entry) {
+  var total = 0;
+  var count = 0;
+
+  for (var daysBefore = 1; daysBefore <= 7; daysBefore += 1) {
+    var earlierEntry = getEntryByDate(addDays(entry.date, -daysBefore));
+
+    if (earlierEntry) {
+      total += earlierEntry.tremor;
+      count += 1;
+    }
+  }
+
+  if (count === 0) {
+    return "This is your first entry in a week. Check in again tomorrow to start seeing patterns.";
+  }
+
+  var average = total / count;
+  var difference = entry.tremor - average;
+  var averageText = average.toFixed(1);
+  var comparison;
+
+  if (difference >= 1) {
+    comparison = "higher than";
+  } else if (difference >= 0.3) {
+    comparison = "a little higher than";
+  } else if (difference > -0.3) {
+    comparison = "about the same as";
+  } else if (difference > -1) {
+    comparison = "a little lower than";
+  } else {
+    comparison = "lower than";
+  }
+
+  return "Tremor " + entry.tremor + " is " + comparison + " your average of " + averageText + " for the 7 days before.";
+}
+
+// Show the success card: what was saved, how it compares, and a link to History.
+function showSaveCard(savedText, entry) {
+  showSaveStatus("", false);
+  saveStatus.classList.add("save-card");
+
+  var title = document.createElement("strong");
+  title.className = "save-card-title";
+  title.textContent = savedText;
+
+  var detail = document.createElement("span");
+  detail.className = "save-card-detail";
+  detail.textContent = compareWithLastWeek(entry);
+
+  var link = document.createElement("a");
+  link.href = "history.html";
+  link.textContent = "See your history";
+
+  saveStatus.appendChild(title);
+  saveStatus.appendChild(detail);
+  saveStatus.appendChild(link);
 }
 
 // Hide the old error and remove its description from every fieldset.
@@ -249,9 +324,9 @@ function handleFormSubmit(event) {
   );
 
   if (isUpdate) {
-    showSaveStatus("Updated " + entryName(selectedDate) + ".", false);
+    showSaveCard("Updated " + entryName(selectedDate) + ".", entry);
   } else {
-    showSaveStatus("Saved " + entryName(selectedDate) + ".", false);
+    showSaveCard("Saved " + entryName(selectedDate) + ".", entry);
   }
 }
 

@@ -3,7 +3,8 @@
   /* Palette: #2D3142 #BFC0C0 #FFFFFF #EF8354 #4F5D75 (coolors.co). Dark mode only. */
   color-scheme: dark;
   --color-bg: #1F2230;            /* page background: a deeper shade of #2D3142 */
-  --color-surface: #2D3142;       /* header, footer, table head, notes box, hover */
+  --color-surface: #2D3142;       /* header, footer, panels, table head, notes box */
+  --color-surface-2: #3A3F54;     /* one step lighter: hover on answers and outline buttons */
   --color-text: #FFFFFF;          /* body text: 15.8:1 on bg */
   --color-heading: #FFFFFF;       /* headings */
   --color-muted: #BFC0C0;         /* hints and secondary text: 8.7:1 on bg, 7.1:1 on surface */
@@ -18,7 +19,11 @@
   --color-accent: #EF8354;        /* chart bars, error box border, "Yes, delete" */
   /* Atkinson Hyperlegible was designed for low-vision readers: clear, easy-to-tell-apart letters. */
   --body-font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
-  --heading-font: "Source Serif 4", Georgia, serif;
+  /* One font family for the whole site keeps every page consistent. */
+  --heading-font: var(--body-font);
+  /* Two corner sizes: small for buttons and inputs, medium for answer boxes and panels. */
+  --radius-sm: 8px;
+  --radius-md: 12px;
 }
 
 /* Base text and page layout start with a small screen. */
@@ -56,23 +61,26 @@ body {
   padding: 0 20px;
 }
 
+/* Headings use the same font as the text, in bold, with slightly tighter letter spacing. */
 h1,
 h2,
 h3 {
   font-family: var(--heading-font);
   color: var(--color-heading);
-  font-weight: 600;
-  line-height: 1.2;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 h1 {
   margin: 2.5rem 0 0.5rem;
-  font-size: 2.5rem;
+  font-size: 3rem;
+  letter-spacing: -0.02em;
 }
 
 h2 {
-  margin: 2.5rem 0 0.75rem;
-  font-size: 1.5rem;
+  margin: 3rem 0 0.75rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -199,7 +207,17 @@ main {
 
 .page-intro {
   margin-bottom: 2rem;
+  font-size: 1.25rem;
   color: var(--color-muted);
+}
+
+/* The date sits in a panel: one step lighter than the page, with a thin line around it. */
+.date-picker {
+  margin-bottom: 0.75rem;
+  padding: 20px 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
 }
 
 .entry-date {
@@ -230,9 +248,9 @@ input[type="date"] {
   min-height: 48px;
   padding: 0.5rem 0.75rem;
   border: 2px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--color-text);
-  background: var(--color-surface);
+  background: var(--color-bg);
   font: inherit;
   color-scheme: dark;
 }
@@ -240,10 +258,10 @@ input[type="date"] {
 /* A small boxed note shows whether today is already saved. */
 .entry-state {
   display: inline-block;
-  margin: 0.5rem 0 2rem;
+  margin: 0 0 2rem;
   padding: 0.4rem 0.75rem;
   border: 1px solid var(--color-divider);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 16px;
   color: var(--color-muted);
 }
@@ -292,6 +310,11 @@ fieldset > p,
   padding-top: 0.5rem;
 }
 
+/* On phones, three-answer questions stack so the drawing and words have room. */
+.choice-group-three {
+  grid-template-columns: 1fr;
+}
+
 .choice-group label {
   position: relative;
   display: block;
@@ -318,15 +341,15 @@ fieldset > p,
   align-items: center;
   min-height: 56px;
   padding: 0.5rem 0.75rem 0.5rem 3.1rem;
-  background: var(--color-bg);
+  background: var(--color-surface);
   border: 2px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
 }
 
 /* Hover gives a gentle hint before choosing. */
 .choice-group label:hover > span {
   border-color: var(--color-text);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
 }
 
 /* Selected answer: light background, dark text, thick brown border, bold text. */
@@ -342,13 +365,41 @@ fieldset > p,
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  min-height: 104px;
+  min-height: 140px;
   padding: 2.6rem 0.75rem 0.75rem;
 }
 
 .choice-group-five input[type="radio"] {
   top: 14px;
   margin-top: 0;
+}
+
+/* The drawn line gets wavier from 1 to 5, so the level can be seen, not only read. */
+.scale-wave {
+  display: block;
+  width: 90px;
+  max-width: 100%;
+  height: 30px;
+  margin-bottom: 6px;
+  color: var(--color-accent);
+}
+
+/* On the selected (orange) box, the line turns dark so it still shows. */
+.choice-group input[type="radio"]:checked + span .scale-wave {
+  color: var(--color-bg);
+}
+
+/* Small drawings for the other questions: cups, battery, faces, pills. */
+.choice-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  color: var(--color-accent);
+}
+
+.choice-group input[type="radio"]:checked + span .choice-icon {
+  color: var(--color-bg);
 }
 
 .scale-number {
@@ -379,7 +430,7 @@ textarea {
   min-height: 7rem;
   padding: 0.75rem;
   border: 2px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--color-text);
   background: var(--color-surface);
   font: inherit;
@@ -394,7 +445,7 @@ button {
   transition: background-color 150ms ease-out, border-color 150ms ease-out;
   padding: 0.7rem 1rem;
   border: 2px solid var(--color-button);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--color-bg);
   background: var(--color-button);
   font: inherit;
@@ -425,6 +476,26 @@ button:disabled {
 #history-status {
   min-height: 1.5em;
   margin-top: 1rem;
+}
+
+/* After saving: a card with what was saved, how it compares, and a link. */
+.save-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 560px;
+  padding: 16px 20px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.save-card-title {
+  font-size: 1.15rem;
+}
+
+.save-card-detail {
+  color: var(--color-muted);
 }
 
 /* Keyboard users get a thick, high-contrast focus outline. */
@@ -483,7 +554,7 @@ tbody th {
 .error-message {
   padding: 0.75rem 1rem;
   border: 2px solid var(--color-accent);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--color-text);
   font-weight: bold;
 }
@@ -496,10 +567,15 @@ tbody th {
 
 /* Each day is one column: the number on top, the bar, then the day label. */
 #history-chart {
+  position: relative;
   display: flex;
   align-items: flex-end;
-  height: 230px;
+  height: 260px;
   margin-top: 1.5rem;
+  padding: 20px 16px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
 }
 
 .chart-column {
@@ -524,7 +600,8 @@ tbody th {
   width: 100%;
   max-width: 44px;
   background: var(--color-accent);
-  border-radius: 3px 3px 0 0;
+  opacity: 0.6;
+  border-radius: 4px 4px 0 0;
 }
 
 /* A day with no entry shows a dashed line instead of a bar. */
@@ -532,6 +609,65 @@ tbody th {
   height: 0;
   border-top: 2px dashed var(--color-divider);
   background: none;
+}
+
+/* Today's bar is full orange and its label says "Today". */
+.chart-column-today .chart-bar {
+  opacity: 1;
+}
+
+.chart-column-today .chart-label {
+  font-weight: bold;
+  color: var(--color-text);
+}
+
+/* Dashed line at the average tremor level, with a small label on the right. */
+.chart-average {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  height: 0;
+  border-top: 2px dashed var(--color-text);
+  pointer-events: none;
+}
+
+/* Number above each bar sits on top of the dashed line so it stays readable. */
+.chart-value {
+  position: relative;
+  z-index: 1;
+  padding: 0 4px;
+  background: var(--color-surface);
+  border-radius: 4px;
+}
+
+/* Key under the chart: a dashed line for the average, a bright bar for today. */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-average::before {
+  content: "";
+  width: 24px;
+  border-top: 2px dashed var(--color-text);
+}
+
+.legend-today::before {
+  content: "";
+  width: 12px;
+  height: 16px;
+  background: var(--color-accent);
+  border-radius: 2px;
 }
 
 .chart-label {
@@ -573,7 +709,7 @@ tbody th {
 .secondary-button:hover,
 .secondary-button:active {
   color: var(--color-text);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   border-color: var(--color-text);
 }
 
@@ -622,6 +758,23 @@ td .danger-button {
 .sources {
   font-size: 16px;
   color: var(--color-muted);
+}
+
+/* A link that looks like the main button, so it is a big, easy target. */
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 14px 32px;
+  border-radius: var(--radius-sm);
+  color: var(--color-bg);
+  background: var(--color-button);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.button-link:hover {
+  background: var(--color-button-hover);
 }
 
 /* ---------- Settings page ---------- */
