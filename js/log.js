@@ -7,6 +7,8 @@ var saveStatus = document.getElementById("save-status");
 var notesField = document.getElementById("notes");
 var radioGroups = ["tremor", "caffeine", "sleep", "stress", "medication"];
 var dateInput = document.getElementById("date-input");
+var saveButton = document.getElementById("save-button");
+var answerCount = document.getElementById("answer-count");
 
 // The date the form is showing. It starts as today and changes when the user picks a date.
 var selectedDate = getTodayDate();
@@ -231,12 +233,41 @@ function clearForm() {
   }
 
   notesField.value = "";
+  updateAnswerCount();
 }
 
 // Put the chosen date in the date box, and stop future dates from being picked.
 function updateDateInput(dateString) {
   dateInput.value = dateString;
   dateInput.max = getTodayDate();
+}
+
+// Show how many of the five questions have an answer, next to the Save button.
+function updateAnswerCount() {
+  var answered = 0;
+
+  for (var index = 0; index < radioGroups.length; index += 1) {
+    if (getSelectedValue(radioGroups[index]) !== null) {
+      answered += 1;
+    }
+  }
+
+  answerCount.textContent = answered + " of " + radioGroups.length + " answered";
+
+  if (answered === radioGroups.length) {
+    answerCount.classList.add("answer-count-done");
+  } else {
+    answerCount.classList.remove("answer-count-done");
+  }
+}
+
+// The Save button says "today's entry" only when the date is today.
+function updateSaveButton(dateString) {
+  if (dateString === getTodayDate()) {
+    saveButton.textContent = "Save today’s entry";
+  } else {
+    saveButton.textContent = "Save this entry";
+  }
 }
 
 // Show the chosen date and load that day's saved answers, if there are any.
@@ -247,6 +278,7 @@ function loadEntryForDate(dateString) {
   showSaveStatus("", false);
   showEntryDate(dateString);
   updateDateInput(dateString);
+  updateSaveButton(dateString);
 
   if (!isStorageAvailable()) {
     showEntryState("Error: Entries can’t be saved in this browser.", true);
@@ -273,6 +305,8 @@ function loadEntryForDate(dateString) {
   if (typeof savedEntry.notes === "string") {
     notesField.value = savedEntry.notes;
   }
+
+  updateAnswerCount();
 
   showEntryState(
     "You already saved this day. You can change the answers and save again.",
@@ -332,6 +366,8 @@ function handleFormSubmit(event) {
 
 // Clear the form error whenever a radio choice changes or receives input.
 function handleRadioChange(event) {
+  updateAnswerCount();
+
   if (event.target.type === "radio") {
     clearFormError();
   }

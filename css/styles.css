@@ -11,9 +11,10 @@
   --color-link: #BFC0C0;          /* links, always underlined */
   --color-button: #EF8354;        /* main buttons, with #1F2230 text: 6.1:1 */
   --color-button-hover: #BFC0C0;  /* button hover, with #1F2230 text: 8.7:1 */
-  --color-border: #BFC0C0;        /* borders of answer boxes and the notes box: 8.7:1 */
-  --color-selected: #EF8354;      /* selected answer background, with #1F2230 text: 6.1:1 */
-  --color-selected-border: #FFFFFF; /* 3px border on the selected answer */
+  --color-border: #BFC0C0;        /* borders of buttons, inputs and the notes box: 8.7:1 */
+  --color-control-border: #838B9C; /* softer border for answer boxes: 4.6:1 on bg, 3.8:1 on surface */
+  --color-selected: #4A3D44;      /* selected answer: a soft orange tint, white text 10.3:1 */
+  --color-selected-border: #EF8354; /* 3px orange border on the selected answer: 4.9:1 */
   --color-focus: #FFFFFF;         /* 3px keyboard focus outline */
   --color-divider: #4F5D75;       /* thin section lines and decoration only (not for text) */
   --color-accent: #EF8354;        /* chart bars, error box border, "Yes, delete" */
@@ -61,7 +62,8 @@ body {
   padding: 0 20px;
 }
 
-/* Headings use the same font as the text, in bold, with slightly tighter letter spacing. */
+/* Headings use the same font as the text, in bold, with slightly tighter letter spacing.
+   Bold is used only for headings and the site name; everything else is regular weight. */
 h1,
 h2,
 h3 {
@@ -109,9 +111,21 @@ a {
 
 /* Header and navigation use plain text links with large touch areas. */
 header {
+  position: relative;
   padding: 0.35rem 0;
   background: var(--color-surface);
-  border-bottom: 1px solid var(--color-divider);
+}
+
+/* The Steady Log wave: a thin orange wavy line under the header on every page. */
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 10'%3E%3Cpath d='M0 5 Q7 0 14 5 T28 5' fill='none' stroke='%23EF8354' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left center / 28px 10px;
+  pointer-events: none;
 }
 
 header .container {
@@ -171,7 +185,7 @@ nav a:hover {
 
 nav a[aria-current="page"] {
   color: var(--color-text);
-  font-weight: bold;
+  font-weight: 400;
   text-decoration-thickness: 3px;
 }
 
@@ -211,9 +225,15 @@ main {
   color: var(--color-muted);
 }
 
-/* The date sits in a panel: one step lighter than the page, with a thin line around it. */
+/* The date sits in a panel: one step lighter than the page, with a thin line around it.
+   The date and its status are on the left; the date box is on the right (stacked on phones). */
 .date-picker {
-  margin-bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 2.5rem;
   padding: 20px 24px;
   background: var(--color-surface);
   border: 1px solid var(--color-divider);
@@ -221,9 +241,9 @@ main {
 }
 
 .entry-date {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.6rem;
   font-size: 1.25rem;
-  font-weight: bold;
+  font-weight: 400;
   color: var(--color-text);
 }
 
@@ -258,10 +278,11 @@ input[type="date"] {
 /* A small boxed note shows whether today is already saved. */
 .entry-state {
   display: inline-block;
-  margin: 0 0 2rem;
-  padding: 0.4rem 0.75rem;
+  margin: 0;
+  padding: 0.3rem 0.75rem;
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-sm);
+  background: var(--color-bg);
   font-size: 16px;
   color: var(--color-muted);
 }
@@ -275,10 +296,9 @@ main section {
 /* Fieldsets group each question and separate it from the next one. */
 fieldset {
   min-width: 0;
-  margin: 0 0 32px;
-  padding: 0 0 32px;
+  margin: 0 0 2.5rem;
+  padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--color-divider);
 }
 
 legend {
@@ -287,7 +307,7 @@ legend {
   margin-bottom: 0.5rem;
   padding: 0;
   font-size: 1.2rem;
-  font-weight: bold;
+  font-weight: 400;
   color: var(--color-text);
 }
 
@@ -323,26 +343,33 @@ fieldset > p,
   cursor: pointer;
 }
 
+/* The real radio button stays in the page for keyboards and screen readers,
+   but it is invisible: the whole box shows the choice instead. */
 .choice-group input[type="radio"] {
   position: absolute;
-  top: 50%;
-  left: 14px;
-  z-index: 1;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin: -0.75rem 0 0;
-  accent-color: var(--color-bg);
-  cursor: pointer;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+/* Keyboard focus on the hidden radio draws the outline around its box. */
+.choice-group input[type="radio"]:focus-visible + span {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 .choice-group label > span {
   transition: background-color 150ms ease-out, border-color 150ms ease-out;
   display: flex;
   align-items: center;
+  position: relative;
   min-height: 56px;
-  padding: 0.5rem 0.75rem 0.5rem 3.1rem;
+  padding: 0.5rem 2.75rem 0.5rem 1rem;
   background: var(--color-surface);
-  border: 2px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-md);
 }
 
@@ -354,10 +381,22 @@ fieldset > p,
 
 /* Selected answer: light background, dark text, thick brown border, bold text. */
 .choice-group input[type="radio"]:checked + span {
-  border: 3px solid var(--color-selected-border);
+  border: 2px solid var(--color-selected-border);
   background: var(--color-selected);
-  color: var(--color-bg);
-  font-weight: bold;
+  color: var(--color-text);
+  font-weight: 400;
+}
+
+/* A round orange check badge in the corner of the selected box (a shape, not only a color). */
+.choice-group input[type="radio"]:checked + span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23EF8354'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%231F2230' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 /* Tremor scale: the radio sits at the top, the big number and word stack below it. */
@@ -365,28 +404,25 @@ fieldset > p,
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  min-height: 140px;
-  padding: 2.6rem 0.75rem 0.75rem;
+  min-height: 150px;
+  padding: 1rem;
 }
 
-.choice-group-five input[type="radio"] {
-  top: 14px;
+/* On the tremor scale the check badge sits in the top-right corner. */
+.choice-group-five input[type="radio"]:checked + span::after {
+  top: 12px;
   margin-top: 0;
 }
 
 /* The drawn line gets wavier from 1 to 5, so the level can be seen, not only read. */
 .scale-wave {
   display: block;
-  width: 90px;
-  max-width: 100%;
-  height: 30px;
-  margin-bottom: 6px;
+  width: 100%;
+  max-width: 120px;
+  height: 36px;
+  margin-bottom: auto;
+  padding-right: 24px;
   color: var(--color-accent);
-}
-
-/* On the selected (orange) box, the line turns dark so it still shows. */
-.choice-group input[type="radio"]:checked + span .scale-wave {
-  color: var(--color-bg);
 }
 
 /* Small drawings for the other questions: cups, battery, faces, pills. */
@@ -398,8 +434,52 @@ fieldset > p,
   color: var(--color-accent);
 }
 
-.choice-group input[type="radio"]:checked + span .choice-icon {
-  color: var(--color-bg);
+/* The main question: bigger heading so it is clearly the star of the page. */
+/* It looks like the other section heading (h2) so the two sections match. */
+.feature-question legend {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.feature-question .scale-number {
+  font-size: 2.25rem;
+}
+
+/* The other four questions are grouped under one heading, two per row on bigger screens. */
+.factors {
+  margin: 0 0 2.5rem;
+  padding: 0;
+  border: 0;
+}
+
+main section.factors {
+  border-bottom: 0;
+}
+
+.factors h2 {
+  margin-top: 0;
+}
+
+.factor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.factor-grid fieldset {
+  margin: 0;
+}
+
+/* Inside the grid, each question's three answers stack in a short list. */
+.factor-grid .choice-group-three {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.factor-grid .choice-group label > span {
+  min-height: 52px;
 }
 
 .scale-number {
@@ -421,7 +501,7 @@ fieldset > p,
   display: block;
   margin-bottom: 0.5rem;
   font-size: 1.2rem;
-  font-weight: bold;
+  font-weight: 400;
 }
 
 textarea {
@@ -449,7 +529,7 @@ button {
   color: var(--color-bg);
   background: var(--color-button);
   font: inherit;
-  font-weight: bold;
+  font-weight: 400;
   cursor: pointer;
 }
 
@@ -478,6 +558,25 @@ button:disabled {
   margin-top: 1rem;
 }
 
+/* Save button with a small "3 of 5 answered" count beside it. */
+.save-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.answer-count {
+  margin: 0;
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+.answer-count-done {
+  font-weight: 400;
+  color: var(--color-text);
+}
+
 /* After saving: a card with what was saved, how it compares, and a link. */
 .save-card {
   display: flex;
@@ -491,7 +590,8 @@ button:disabled {
 }
 
 .save-card-title {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
+  font-weight: 400;
 }
 
 .save-card-detail {
@@ -529,7 +629,7 @@ table {
 caption {
   padding: 0.5rem 0;
   text-align: left;
-  font-weight: bold;
+  font-weight: 400;
 }
 
 th,
@@ -538,6 +638,11 @@ td {
   border: 1px solid var(--color-divider);
   text-align: left;
   vertical-align: top;
+}
+
+/* Table headings use color and background, not bold, to stand out. */
+th {
+  font-weight: 400;
 }
 
 thead th {
@@ -556,7 +661,7 @@ tbody th {
   border: 2px solid var(--color-accent);
   border-radius: var(--radius-sm);
   color: var(--color-text);
-  font-weight: bold;
+  font-weight: 400;
 }
 
 /* ---------- History page ---------- */
@@ -591,7 +696,7 @@ tbody th {
 .chart-value {
   margin-bottom: 4px;
   font-size: 15px;
-  font-weight: bold;
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
 
@@ -617,7 +722,7 @@ tbody th {
 }
 
 .chart-column-today .chart-label {
-  font-weight: bold;
+  font-weight: 400;
   color: var(--color-text);
 }
 
@@ -728,7 +833,7 @@ tbody th {
 
 .confirm-question {
   margin: 0 0 0.5rem;
-  font-weight: bold;
+  font-weight: 400;
 }
 
 td .secondary-button,
@@ -769,7 +874,7 @@ td .danger-button {
   border-radius: var(--radius-sm);
   color: var(--color-bg);
   background: var(--color-button);
-  font-weight: bold;
+  font-weight: 400;
   text-decoration: none;
 }
 
@@ -871,6 +976,15 @@ footer p {
 
   .choice-group-three {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .factor-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 3rem;
+  }
+
+  .factor-grid .choice-group-three {
+    grid-template-columns: 1fr;
   }
 
   .save-button {
