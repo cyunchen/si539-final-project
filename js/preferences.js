@@ -1,58 +1,23 @@
-// Display settings (text size and motion) are saved separately from entries.
-// This file loads in the <head> of every page, so the settings apply before the page shows.
+// This file runs in the <head> of every page.
+// If the user turned on "larger text" in Settings, add the large-text class
+// to <html> before the page shows. The CSS makes all text bigger.
+
 var SETTINGS_KEY = "steadyLog.settings";
 
-// Return the saved settings, or the defaults when nothing is saved.
 function getSettings() {
-  var defaults = { largeText: false, reduceMotion: false };
-  var savedText;
-
-  try {
-    savedText = localStorage.getItem(SETTINGS_KEY);
-  } catch (error) {
-    return defaults;
-  }
+  var savedText = localStorage.getItem(SETTINGS_KEY);
 
   if (savedText === null) {
-    return defaults;
+    return { largeText: false };
   }
 
   try {
-    var saved = JSON.parse(savedText);
-    return {
-      largeText: saved.largeText === true,
-      reduceMotion: saved.reduceMotion === true
-    };
+    return JSON.parse(savedText);
   } catch (error) {
-    return defaults;
+    return { largeText: false };
   }
 }
 
-// Save the settings. Returns true when it worked.
-function saveSettings(settings) {
-  try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-    return true;
-  } catch (error) {
-    return false;
-  }
+if (getSettings().largeText === true) {
+  document.documentElement.classList.add("large-text");
 }
-
-// Add or remove classes on <html>. The CSS uses these classes to change the page.
-function applySettings(settings) {
-  var page = document.documentElement;
-
-  if (settings.largeText) {
-    page.classList.add("large-text");
-  } else {
-    page.classList.remove("large-text");
-  }
-
-  if (settings.reduceMotion) {
-    page.classList.add("reduce-motion");
-  } else {
-    page.classList.remove("reduce-motion");
-  }
-}
-
-applySettings(getSettings());

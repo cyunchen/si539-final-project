@@ -1,259 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Log Today | Steady Log</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap"
-      rel="stylesheet">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/styles.css">
-    <script src="js/preferences.js"></script>
-    <script src="js/storage.js" defer></script>
-    <script src="js/log.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header>
-      <div class="container">
-        <p class="site-name"><img class="site-logo" src="favicon.svg" alt
-            width="36" height="36">Steady Log</p>
-        <nav aria-label="Main navigation">
-          <ul>
-            <li><a href="index.html" aria-current="page">Log Today</a></li>
-            <li><a href="history.html">My History</a></li>
-            <li><a href="about.html">About ET</a></li>
-            <li><a href="settings.html">Settings</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main class="container" id="main-content">
-      <h1>Log Today</h1>
-      <p class="page-intro">Five quick questions, about 30 seconds. Notes are
-        optional.</p>
-      <div class="date-picker">
-        <div class="date-main">
-          <p id="entry-date" class="entry-date"><span class="date-label">Entry
-              for</span> <time id="entry-date-value" datetime></time></p>
-          <p id="entry-state" class="entry-state">Checking for today’s saved
-            entry…</p>
-        </div>
-        <p class="date-other">
-          <label for="date-input">Change the date</label>
-          <input type="date" id="date-input">
-        </p>
-      </div>
-      <noscript><p class="error-message">Error: Turn on JavaScript to save
-          entries in this browser.</p></noscript>
-      <form id="daily-entry-form" novalidate>
-        <p id="form-error" class="error-message" aria-live="polite"
-          aria-atomic="true" hidden></p>
-        <fieldset id="tremor-fieldset" class="feature-question" tabindex="-1">
-          <legend>How shaky were your hands?</legend>
-          <p class="hint">Choose the level that feels closest to how the day
-            went.</p>
-          <div class="choice-group choice-group-five">
-            <label><input type="radio" name="tremor" value="1"
-                required><span><svg class="scale-wave" aria-hidden="true"
-                  focusable="false" viewBox="0 0 60 20" width="60"
-                  height="20"><path
-                    d="M0 10 Q7.5 9.4 15.0 10 T30.0 10 T45.0 10 T60.0 10"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" /></svg><span
-                  class="scale-number">1</span> <span class="scale-word">Very
-                  mild</span></span></label>
-            <label><input type="radio" name="tremor" value="2"><span><svg
-                  class="scale-wave" aria-hidden="true" focusable="false"
-                  viewBox="0 0 60 20" width="60" height="20"><path
-                    d="M0 10 Q7.5 8.0 15.0 10 T30.0 10 T45.0 10 T60.0 10"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" /></svg><span
-                  class="scale-number">2</span> <span
-                  class="scale-word">Mild</span></span></label>
-            <label><input type="radio" name="tremor" value="3"><span><svg
-                  class="scale-wave" aria-hidden="true" focusable="false"
-                  viewBox="0 0 60 20" width="60" height="20"><path
-                    d="M0 10 Q6.0 6.5 12.0 10 T24.0 10 T36.0 10 T48.0 10 T60.0 10"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" /></svg><span
-                  class="scale-number">3</span> <span
-                  class="scale-word">Moderate</span></span></label>
-            <label><input type="radio" name="tremor" value="4"><span><svg
-                  class="scale-wave" aria-hidden="true" focusable="false"
-                  viewBox="0 0 60 20" width="60" height="20"><path
-                    d="M0 10 Q5.0 4.5 10.0 10 T20.0 10 T30.0 10 T40.0 10 T50.0 10 T60.0 10"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" /></svg><span
-                  class="scale-number">4</span> <span
-                  class="scale-word">Strong</span></span></label>
-            <label><input type="radio" name="tremor" value="5"><span><svg
-                  class="scale-wave" aria-hidden="true" focusable="false"
-                  viewBox="0 0 60 20" width="60" height="20"><path
-                    d="M0 10 Q4.3 2.0 8.6 10 T17.1 10 T25.7 10 T34.3 10 T42.9 10 T51.4 10 T60.0 10"
-                    fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" /></svg><span
-                  class="scale-number">5</span> <span class="scale-word">Very
-                  strong</span></span></label>
-          </div>
-        </fieldset>
-        <section class="factors" aria-labelledby="factors-heading">
-          <h2 id="factors-heading">What might have affected it?</h2>
-          <p class="hint">Things that can make tremor better or worse. Answer
-            the same way each day so the days are easy to compare.</p>
-          <div class="factor-grid">
-            <fieldset tabindex="-1">
-              <legend>How much caffeine did you have?</legend>
-              <div class="choice-group choice-group-three">
-                <label><input type="radio" name="caffeine" value="none"
-                    required><span><svg class="choice-icon" aria-hidden="true"
-                      focusable="false" viewBox="0 0 24 24" width="24"
-                      height="24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"><path
-                        d="M4 11h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z" /><path
-                        d="M16 12.5h1a2.5 2.5 0 0 1 0 5h-1.5" /></svg>None</span></label>
-                <label><input type="radio" name="caffeine"
-                    value="some"><span><svg class="choice-icon"
-                      aria-hidden="true" focusable="false" viewBox="0 0 24 24"
-                      width="24" height="24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"><path
-                        d="M4 11h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z" /><path
-                        d="M16 12.5h1a2.5 2.5 0 0 1 0 5h-1.5" /><path
-                        d="M10 2.5c-1.2 1 1.2 2 0 3s1.2 2 0 3" /></svg>A
-                    little</span></label>
-                <label><input type="radio" name="caffeine"
-                    value="lots"><span><svg class="choice-icon"
-                      aria-hidden="true" focusable="false" viewBox="0 0 24 24"
-                      width="24" height="24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"><path
-                        d="M4 11h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z" /><path
-                        d="M16 12.5h1a2.5 2.5 0 0 1 0 5h-1.5" /><path
-                        d="M6.5 2.5c-1.2 1 1.2 2 0 3s1.2 2 0 3" /><path
-                        d="M10 2.5c-1.2 1 1.2 2 0 3s1.2 2 0 3" /><path
-                        d="M13.5 2.5c-1.2 1 1.2 2 0 3s1.2 2 0 3" /></svg>A
-                    lot</span></label>
-              </div>
-            </fieldset>
-            <fieldset tabindex="-1">
-              <legend>How was your sleep?</legend>
-              <div class="choice-group choice-group-three">
-                <label><input type="radio" name="sleep" value="poor"
-                    required><span><svg class="choice-icon" aria-hidden="true"
-                      focusable="false" viewBox="0 0 24 24" width="24"
-                      height="24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"><path
-                        d="M14 3.5a5.5 5.5 0 1 0 6.5 6.5 4.5 4.5 0 0 1-6.5-6.5z" /><path
-                        d="M2 20q1.5-3 3 0t3 0t3 0t3 0t3 0t3 0t3 0" /></svg>Poor</span></label>
-                <label><input type="radio" name="sleep" value="okay"><span><svg
-                      class="choice-icon" aria-hidden="true" focusable="false"
-                      viewBox="0 0 24 24" width="24" height="24" fill="none"
-                      stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round"><path
-                        d="M14 3.5a5.5 5.5 0 1 0 6.5 6.5 4.5 4.5 0 0 1-6.5-6.5z" /><path
-                        d="M2 20q1.5-1.4 3 0t3 0t3 0t3 0t3 0t3 0t3 0" /></svg>Okay</span></label>
-                <label><input type="radio" name="sleep" value="good"><span><svg
-                      class="choice-icon" aria-hidden="true" focusable="false"
-                      viewBox="0 0 24 24" width="24" height="24" fill="none"
-                      stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round"><path
-                        d="M14 3.5a5.5 5.5 0 1 0 6.5 6.5 4.5 4.5 0 0 1-6.5-6.5z" /><path
-                        d="M2 20h20" /></svg>Good</span></label>
-              </div>
-            </fieldset>
-            <fieldset tabindex="-1">
-              <legend>How would you describe your stress?</legend>
-              <div class="choice-group choice-group-three">
-                <label><input type="radio" name="stress" value="low"
-                    required><span><svg class="choice-icon" aria-hidden="true"
-                      focusable="false" viewBox="0 0 24 24" width="24"
-                      height="24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"><circle cx="12" cy="12"
-                        r="9" /><circle cx="9" cy="10" r="0.6"
-                        fill="currentColor" /><circle cx="15" cy="10" r="0.6"
-                        fill="currentColor" /><path
-                        d="M8.5 14.5q3.5 3 7 0" /></svg>Low</span></label>
-                <label><input type="radio" name="stress"
-                    value="medium"><span><svg class="choice-icon"
-                      aria-hidden="true" focusable="false" viewBox="0 0 24 24"
-                      width="24" height="24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"><circle cx="12" cy="12"
-                        r="9" /><circle cx="9" cy="10" r="0.6"
-                        fill="currentColor" /><circle cx="15" cy="10" r="0.6"
-                        fill="currentColor" /><path
-                        d="M8.5 15.5h7" /></svg>Medium</span></label>
-                <label><input type="radio" name="stress" value="high"><span><svg
-                      class="choice-icon" aria-hidden="true" focusable="false"
-                      viewBox="0 0 24 24" width="24" height="24" fill="none"
-                      stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round"><circle
-                        cx="12" cy="12" r="9" /><circle cx="9" cy="10" r="0.6"
-                        fill="currentColor" /><circle cx="15" cy="10" r="0.6"
-                        fill="currentColor" /><path
-                        d="M7.5 15.5q1.1-1.6 2.25 0t2.25 0t2.25 0t2.25 0" /></svg>High</span></label>
-              </div>
-            </fieldset>
-            <fieldset tabindex="-1">
-              <legend>Did you take your medication?</legend>
-              <div class="choice-group choice-group-three">
-                <label><input type="radio" name="medication" value="yes"
-                    required><span><svg class="choice-icon" aria-hidden="true"
-                      focusable="false" viewBox="0 0 24 24" width="24"
-                      height="24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"><g
-                        transform="rotate(-40 12 12)"><rect x="3" y="8.5"
-                          width="18" height="7" rx="3.5" /><path
-                          d="M12 8.5v7" /></g></svg>Yes</span></label>
-                <label><input type="radio" name="medication"
-                    value="no"><span><svg class="choice-icon" aria-hidden="true"
-                      focusable="false" viewBox="0 0 24 24" width="24"
-                      height="24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"><g
-                        transform="rotate(-40 12 12)"><rect x="3" y="8.5"
-                          width="18" height="7" rx="3.5" /><path
-                          d="M12 8.5v7" /></g><path
-                        d="M4 4l16 16" /></svg>No</span></label>
-                <label><input type="radio" name="medication"
-                    value="not-applicable"><span><svg class="choice-icon"
-                      aria-hidden="true" focusable="false" viewBox="0 0 24 24"
-                      width="24" height="24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round"><g
-                        transform="rotate(-40 12 12)"><rect x="3" y="8.5"
-                          width="18" height="7" rx="3.5"
-                          stroke-dasharray="2.5 3" /><path d="M12 8.5v7"
-                          stroke-dasharray="2.5 3" /></g></svg>Not
-                    applicable</span></label>
-              </div>
-            </fieldset>
-          </div>
-        </section>
-        <div class="form-field">
-          <label for="notes">Notes (optional)</label>
-          <textarea id="notes" name="notes" rows="4"></textarea>
-        </div>
-        <div class="save-row">
-          <button id="save-button" class="save-button" type="submit">Save
-            today’s entry</button>
-          <p id="answer-count" class="answer-count">0 of 5 answered</p>
-        </div>
-        <p id="save-status" aria-live="polite" aria-atomic="true"></p>
-      </form>
-    </main>
-    <footer>
-      <div class="container">
-        <p>Steady Log. A personal tracking project.</p>
-      </div>
-    </footer>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log Today | Steady Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/preferences.js"></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/log.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <p class="site-name">Steady Log</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Log Today</a></li>
+        <li><a href="history.html">My History</a></li>
+        <li><a href="about.html">About ET</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <h1>Log Today</h1>
+    <p>Answer five quick questions about your day. Notes are optional.</p>
+    <p>
+      <label for="date-input">Date</label>
+      <input type="date" id="date-input">
+    </p>
+    <p id="entry-state"></p>
+    <noscript><p class="error-message">Error: Turn on JavaScript to save entries in this browser.</p></noscript>
+    <form id="daily-entry-form" novalidate>
+      <p id="form-error" class="error-message" aria-live="polite" hidden></p>
+      <fieldset>
+        <legend>1. How shaky were your hands today?</legend>
+        <p class="hint">1 means very mild. 5 means very strong.</p>
+        <label><input type="radio" name="tremor" value="1"> 1 - Very mild</label>
+        <label><input type="radio" name="tremor" value="2"> 2 - Mild</label>
+        <label><input type="radio" name="tremor" value="3"> 3 - Moderate</label>
+        <label><input type="radio" name="tremor" value="4"> 4 - Strong</label>
+        <label><input type="radio" name="tremor" value="5"> 5 - Very strong</label>
+      </fieldset>
+      <fieldset>
+        <legend>2. How much caffeine did you have?</legend>
+        <label><input type="radio" name="caffeine" value="none"> None</label>
+        <label><input type="radio" name="caffeine" value="some"> A little</label>
+        <label><input type="radio" name="caffeine" value="lots"> A lot</label>
+      </fieldset>
+      <fieldset>
+        <legend>3. How was your sleep?</legend>
+        <label><input type="radio" name="sleep" value="poor"> Poor</label>
+        <label><input type="radio" name="sleep" value="okay"> Okay</label>
+        <label><input type="radio" name="sleep" value="good"> Good</label>
+      </fieldset>
+      <fieldset>
+        <legend>4. How was your stress?</legend>
+        <label><input type="radio" name="stress" value="low"> Low</label>
+        <label><input type="radio" name="stress" value="medium"> Medium</label>
+        <label><input type="radio" name="stress" value="high"> High</label>
+      </fieldset>
+      <fieldset>
+        <legend>5. Did you take your medication?</legend>
+        <label><input type="radio" name="medication" value="yes"> Yes</label>
+        <label><input type="radio" name="medication" value="no"> No</label>
+        <label><input type="radio" name="medication" value="not-applicable"> Not applicable</label>
+      </fieldset>
+      <p>
+        <label for="notes">Notes (optional)</label>
+        <textarea id="notes" name="notes" rows="4"></textarea>
+      </p>
+      <button type="submit">Save entry</button>
+    </form>
+    <p id="save-status" aria-live="polite"></p>
+  </main>
+  <footer>
+    <p>Steady Log. A personal tracking project for SI 539.</p>
+  </footer>
+</body>
 </html>

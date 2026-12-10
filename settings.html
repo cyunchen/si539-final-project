@@ -1,84 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Settings | Steady Log</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap"
-      rel="stylesheet">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/styles.css">
-    <script src="js/preferences.js"></script>
-    <script src="js/storage.js" defer></script>
-    <script src="js/settings.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header>
-      <div class="container">
-        <p class="site-name"><img class="site-logo" src="favicon.svg" alt
-            width="36" height="36">Steady Log</p>
-        <nav aria-label="Main navigation">
-          <ul>
-            <li><a href="index.html">Log Today</a></li>
-            <li><a href="history.html">My History</a></li>
-            <li><a href="about.html">About ET</a></li>
-            <li><a href="settings.html" aria-current="page">Settings</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main class="container" id="main-content">
-      <h1>Settings</h1>
-      <p class="page-intro">Changes save right away and apply to every page in
-        this browser.</p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings | Steady Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/preferences.js"></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/settings.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <p class="site-name">Steady Log</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Log Today</a></li>
+        <li><a href="history.html">My History</a></li>
+        <li><a href="about.html">About ET</a></li>
+        <li><a href="settings.html" aria-current="page">Settings</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content">
+    <h1>Settings</h1>
+    <p>Settings are saved in this browser and apply to every page.</p>
 
-      <section aria-labelledby="display-heading">
-        <h2 id="display-heading">Display</h2>
-        <fieldset id="text-size-setting">
-          <legend>Text size</legend>
-          <div class="choice-group choice-group-two">
-            <label><input type="radio" name="text-size" value="standard"
-                checked><span>Standard</span></label>
-            <label><input type="radio" name="text-size"
-                value="larger"><span>Larger</span></label>
-          </div>
-        </fieldset>
-        <fieldset id="motion-setting">
-          <legend>Motion</legend>
-          <p class="hint">Turns off small hover and color-change effects.</p>
-          <div class="choice-group choice-group-two">
-            <label><input type="radio" name="motion" value="device"
-                checked><span>Follow my device</span></label>
-            <label><input type="radio" name="motion"
-                value="reduced"><span>Always reduce</span></label>
-          </div>
-        </fieldset>
-        <p id="settings-status" class="settings-status" aria-live="polite"></p>
-      </section>
+    <h2>Text size</h2>
+    <p>
+      <input type="checkbox" id="large-text">
+      <label for="large-text">Use larger text</label>
+    </p>
+    <p id="settings-status" aria-live="polite"></p>
 
-      <section aria-labelledby="data-heading">
-        <h2 id="data-heading">Your data</h2>
-        <p>Entries are saved only in this browser on this device. Nothing is
-          sent to a server.</p>
-        <div id="clear-area" class="clear-area">
-          <noscript><p class="error-message">Error: Turn on JavaScript to manage
-              saved entries.</p></noscript>
-        </div>
-        <div class="status-area">
-          <p id="clear-status" aria-live="polite"></p>
-          <button id="clear-undo-button" class="secondary-button" type="button"
-            hidden>Undo</button>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <div class="container">
-        <p>Steady Log. A personal tracking project.</p>
-      </div>
-    </footer>
-  </body>
+    <h2>Your data</h2>
+    <p>Your entries are saved only in this browser on this device. Nothing is sent to a server.</p>
+    <button id="clear-button" type="button">Delete all entries</button>
+    <p id="clear-status" aria-live="polite"></p>
+  </main>
+  <footer>
+    <p>Steady Log. A personal tracking project for SI 539.</p>
+  </footer>
+</body>
 </html>
