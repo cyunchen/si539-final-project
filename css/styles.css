@@ -1,14 +1,14 @@
 /* Steady Log styles */
 
-/* Colors: dark blue (#2d3142), orange (#ef8354), light gray background. */
+/* Dark mode colors: #1F2230 background, #2D3142 boxes, white text, #BFC0C0 gray, #EF8354 orange. */
 
 body {
   margin: 0;
   font-family: "Atkinson Hyperlegible Next", Arial, sans-serif;
   font-size: 1.125rem;
   line-height: 1.5;
-  color: #1f2230;
-  background-color: #f4f4f6;
+  color: #ffffff;
+  background-color: #1f2230;
 }
 
 /* "Larger text" setting: everything uses rem, so this makes all text bigger. */
@@ -17,7 +17,7 @@ html.large-text {
 }
 
 a {
-  color: #1d4ed8;
+  color: #bfc0c0;
 }
 
 /* Visible keyboard focus on everything you can tab to. */
@@ -27,7 +27,7 @@ input:focus,
 select:focus,
 textarea:focus,
 .table-wrap:focus {
-  outline: 3px solid #ef8354;
+  outline: 3px solid #ffffff;
   outline-offset: 2px;
 }
 
@@ -41,7 +41,8 @@ textarea:focus,
   left: 10px;
   top: 10px;
   padding: 8px;
-  background-color: white;
+  color: #ffffff;
+  background-color: #2d3142;
 }
 
 /* Header and navigation */
@@ -99,8 +100,8 @@ h2 {
 fieldset {
   margin: 0 0 20px 0;
   padding: 15px;
-  background-color: white;
-  border: 1px solid #8a8fa3;
+  background-color: #2d3142;
+  border: 1px solid #838b9c;
   border-radius: 6px;
 }
 
@@ -111,7 +112,7 @@ legend {
 
 .hint {
   margin-top: 0;
-  color: #4a4f60;
+  color: #bfc0c0;
 }
 
 /* Each answer is on its own line, with a big area to click. */
@@ -127,7 +128,7 @@ input[type="checkbox"] {
   height: 22px;
   margin-right: 8px;
   vertical-align: middle;
-  accent-color: #c2410c;
+  accent-color: #ef8354;
 }
 
 label[for] {
@@ -146,7 +147,9 @@ textarea {
   padding: 8px;
   font-family: inherit;
   font-size: 1rem;
-  border: 1px solid #8a8fa3;
+  color: #ffffff;
+  background-color: #2d3142;
+  border: 1px solid #bfc0c0;
   border-radius: 4px;
 }
 
@@ -168,14 +171,14 @@ button {
 }
 
 button:hover {
-  background-color: #e06b37;
+  background-color: #bfc0c0;
 }
 
 .error-message {
   padding: 10px;
-  color: #9b1c1c;
-  background-color: #fde8e8;
-  border: 1px solid #9b1c1c;
+  color: #ffffff;
+  background-color: #4a2f33;
+  border: 2px solid #ef8354;
 }
 
 /* History chart */
@@ -184,8 +187,8 @@ button:hover {
   align-items: flex-end;
   height: 210px;
   padding: 10px;
-  background-color: white;
-  border: 1px solid #8a8fa3;
+  background-color: #2d3142;
+  border: 1px solid #838b9c;
 }
 
 .chart-column {
@@ -212,7 +215,7 @@ button:hover {
 table {
   width: 100%;
   border-collapse: collapse;
-  background-color: white;
+  background-color: #2d3142;
 }
 
 caption {
@@ -224,11 +227,11 @@ th,
 td {
   padding: 8px;
   text-align: left;
-  border: 1px solid #8a8fa3;
+  border: 1px solid #838b9c;
 }
 
 th {
-  background-color: #e4e5ea;
+  background-color: #3a3f54;
 }
 
 td button {
