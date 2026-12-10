@@ -1,81 +1,91 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My History | Steady Log</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css">
-  <script src="js/preferences.js"></script>
-  <script src="js/storage.js" defer></script>
-  <script src="js/history.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header>
-    <div class="container">
-      <p class="site-name"><img class="site-logo" src="favicon.svg" alt="" width="36" height="36">Steady Log</p>
-      <nav aria-label="Main navigation">
-        <ul>
-          <li><a href="index.html">Log Today</a></li>
-          <li><a href="history.html" aria-current="page">My History</a></li>
-          <li><a href="about.html">About ET</a></li>
-          <li><a href="settings.html" class="settings-link" title="Settings"><svg class="icon" aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="visually-hidden">Settings</span></a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main class="container" id="main-content">
-    <h1>My History</h1>
-    <p class="page-intro">Review your recent check-ins. Your entries stay in this browser.</p>
-    <fieldset id="history-range">
-      <legend>Choose a date range</legend>
-      <div class="choice-group choice-group-two">
-        <label><input type="radio" name="range" value="7" checked><span>Last 7 days</span></label>
-        <label><input type="radio" name="range" value="14"><span>Last 14 days</span></label>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My History | Steady Log</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap"
+      rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/preferences.js"></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/history.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+      <div class="container">
+        <p class="site-name"><img class="site-logo" src="favicon.svg" alt
+            width="36" height="36">Steady Log</p>
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html">Log Today</a></li>
+            <li><a href="history.html" aria-current="page">My History</a></li>
+            <li><a href="about.html">About ET</a></li>
+            <li><a href="settings.html">Settings</a></li>
+          </ul>
+        </nav>
       </div>
-    </fieldset>
-    <section aria-labelledby="chart-heading">
-      <h2 id="chart-heading">Tremor levels at a glance</h2>
-      <p id="chart-summary" class="chart-summary" aria-live="polite">Your chart summary will appear here.</p>
-      <div id="history-chart" aria-hidden="true"></div>
-      <p id="chart-legend" class="chart-legend" aria-hidden="true"></p>
-    </section>
-    <section aria-labelledby="entries-heading">
-      <h2 id="entries-heading">Daily entries</h2>
-      <div class="status-area">
-        <p id="history-status" aria-live="polite"></p>
-        <button id="undo-button" class="secondary-button" type="button" hidden>Undo</button>
+    </header>
+    <main class="container" id="main-content">
+      <h1>My History</h1>
+      <p class="page-intro">Review your recent check-ins. Your entries stay in
+        this browser.</p>
+      <fieldset id="history-range">
+        <legend>Choose a date range</legend>
+        <div class="choice-group choice-group-two">
+          <label><input type="radio" name="range" value="7" checked><span>Last 7
+              days</span></label>
+          <label><input type="radio" name="range" value="14"><span>Last 14
+              days</span></label>
+        </div>
+      </fieldset>
+      <section aria-labelledby="chart-heading">
+        <h2 id="chart-heading">Tremor levels at a glance</h2>
+        <p id="chart-summary" class="chart-summary" aria-live="polite">Your
+          chart summary will appear here.</p>
+        <div id="history-chart" aria-hidden="true"></div>
+        <p id="chart-legend" class="chart-legend" aria-hidden="true"></p>
+      </section>
+      <section aria-labelledby="entries-heading">
+        <h2 id="entries-heading">Daily entries</h2>
+        <div class="status-area">
+          <p id="history-status" aria-live="polite"></p>
+          <button id="undo-button" class="secondary-button" type="button"
+            hidden>Undo</button>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region"
+          aria-labelledby="entries-caption">
+          <table>
+            <caption id="entries-caption">Daily check-ins in the selected date
+              range</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Tremor level</th>
+                <th scope="col">Caffeine</th>
+                <th scope="col">Sleep</th>
+                <th scope="col">Stress</th>
+                <th scope="col">Medication</th>
+                <th scope="col">Notes</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-entries">
+              <tr><td colspan="8">Your saved entries will appear here.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="container">
+        <p>Steady Log. A personal tracking project.</p>
       </div>
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="entries-caption">
-      <table>
-        <caption id="entries-caption">Daily check-ins in the selected date range</caption>
-        <thead>
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Tremor level</th>
-            <th scope="col">Caffeine</th>
-            <th scope="col">Sleep</th>
-            <th scope="col">Stress</th>
-            <th scope="col">Medication</th>
-            <th scope="col">Notes</th>
-            <th scope="col">Actions</th>
-          </tr>
-        </thead>
-        <tbody id="history-entries">
-          <tr><td colspan="8">Your saved entries will appear here.</td></tr>
-        </tbody>
-      </table>
-      </div>
-    </section>
-  </main>
-  <footer>
-    <div class="container">
-      <p>Steady Log — a personal tracking project.</p>
-    </div>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>

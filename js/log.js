@@ -346,7 +346,7 @@ function handleFormSubmit(event) {
 
   if (!saveEntry(entry)) {
     showSaveStatus(
-      "Error: Your entry could not be saved. Your answers are still here — please try again.",
+      "Error: Your entry could not be saved. Your answers are still here. Please try again.",
       true
     );
     return;

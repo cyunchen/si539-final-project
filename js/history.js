@@ -133,7 +133,7 @@ function showSummary(entries, numberOfDays) {
     "Highest: " + highestEntry.tremor + " on " + formatLongDate(highestEntry.date) + ".";
 }
 
-// Draw a simple bar for each day. Days without an entry show a short dash.
+// Draw a simple bar for each day. Days without an entry show a flat dashed line and no number.
 // Today's bar is brighter, and a dashed line shows the average.
 function drawChart(dates, entries) {
   chartElement.textContent = "";
@@ -160,7 +160,7 @@ function drawChart(dates, entries) {
       value.textContent = entry.tremor;
       bar.style.height = (entry.tremor / 5) * CHART_HEIGHT + "px";
     } else {
-      value.textContent = "–";
+      value.textContent = "\u00a0";
       bar.classList.add("chart-bar-empty");
     }
 
@@ -278,7 +278,7 @@ function fillTable(entries, numberOfDays) {
     row.appendChild(makeCell(SLEEP_LABELS[entry.sleep]));
     row.appendChild(makeCell(STRESS_LABELS[entry.stress]));
     row.appendChild(makeCell(MEDICATION_LABELS[entry.medication]));
-    row.appendChild(makeCell(entry.notes === "" ? "—" : entry.notes));
+    row.appendChild(makeCell(entry.notes === "" ? "None" : entry.notes));
 
     var actionCell = document.createElement("td");
     actionCell.appendChild(makeDeleteButton(entry));

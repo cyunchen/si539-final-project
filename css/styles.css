@@ -1,23 +1,46 @@
 /* Shared colors and fonts keep all pages consistent. */
 :root {
+  /* Five text sizes only. */
+  --text-display: 3rem;
+  --text-heading: 1.75rem;
+  --text-large: 1.25rem;
+  --text-body: 18px;
+  --text-small: 16px;
+
   /* Palette: #2D3142 #BFC0C0 #FFFFFF #EF8354 #4F5D75 (coolors.co). Dark mode only. */
   color-scheme: dark;
-  --color-bg: #1F2230;            /* page background: a deeper shade of #2D3142 */
-  --color-surface: #2D3142;       /* header, footer, panels, table head, notes box */
-  --color-surface-2: #3A3F54;     /* one step lighter: hover on answers and outline buttons */
-  --color-text: #FFFFFF;          /* body text: 15.8:1 on bg */
-  --color-heading: #FFFFFF;       /* headings */
-  --color-muted: #BFC0C0;         /* hints and secondary text: 8.7:1 on bg, 7.1:1 on surface */
-  --color-link: #BFC0C0;          /* links, always underlined */
-  --color-button: #EF8354;        /* main buttons, with #1F2230 text: 6.1:1 */
-  --color-button-hover: #BFC0C0;  /* button hover, with #1F2230 text: 8.7:1 */
-  --color-border: #BFC0C0;        /* borders of buttons, inputs and the notes box: 8.7:1 */
-  --color-control-border: #838B9C; /* softer border for answer boxes: 4.6:1 on bg, 3.8:1 on surface */
-  --color-selected: #4A3D44;      /* selected answer: a soft orange tint, white text 10.3:1 */
-  --color-selected-border: #EF8354; /* 3px orange border on the selected answer: 4.9:1 */
-  --color-focus: #FFFFFF;         /* 3px keyboard focus outline */
-  --color-divider: #4F5D75;       /* thin section lines and decoration only (not for text) */
-  --color-accent: #EF8354;        /* chart bars, error box border, "Yes, delete" */
+  --color-bg: #1F2230;
+  /* page background: a deeper shade of #2D3142 */
+  --color-surface: #2D3142;
+  /* header, footer, panels, table head, notes box */
+  --color-surface-2: #3A3F54;
+  /* one step lighter: hover on answers and outline buttons */
+  --color-text: #FFFFFF;
+  /* body text: 15.8:1 on bg */
+  --color-heading: #FFFFFF;
+  /* headings */
+  --color-muted: #BFC0C0;
+  /* hints and secondary text: 8.7:1 on bg, 7.1:1 on surface */
+  --color-link: #BFC0C0;
+  /* links, always underlined */
+  --color-button: #EF8354;
+  /* main buttons, with #1F2230 text: 6.1:1 */
+  --color-button-hover: #BFC0C0;
+  /* button hover, with #1F2230 text: 8.7:1 */
+  --color-border: #BFC0C0;
+  /* borders of buttons, inputs and the notes box: 8.7:1 */
+  --color-control-border: #838B9C;
+  /* softer border for answer boxes: 4.6:1 on bg, 3.8:1 on surface */
+  --color-selected: #4A3D44;
+  /* selected answer: a soft orange tint, white text 10.3:1 */
+  --color-selected-border: #EF8354;
+  /* 3px orange border on the selected answer: 4.9:1 */
+  --color-focus: #FFFFFF;
+  /* 3px keyboard focus outline */
+  --color-divider: #4F5D75;
+  /* thin section lines and decoration only (not for text) */
+  --color-accent: #EF8354;
+  /* chart bars, error box border, "Yes, delete" */
   /* Atkinson Hyperlegible was designed for low-vision readers: clear, easy-to-tell-apart letters. */
   --body-font: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, sans-serif;
   /* One font family for the whole site keeps every page consistent. */
@@ -44,7 +67,7 @@ body {
   color: var(--color-text);
   background: var(--color-bg);
   font-family: var(--body-font);
-  font-size: 18px;
+  font-size: var(--text-body);
   line-height: 1.55;
   caret-color: var(--color-text);
 }
@@ -75,13 +98,13 @@ h3 {
 
 h1 {
   margin: 2.5rem 0 0.5rem;
-  font-size: 3rem;
+  font-size: var(--text-display);
   letter-spacing: -0.02em;
 }
 
 h2 {
   margin: 3rem 0 0.75rem;
-  font-size: 1.75rem;
+  font-size: var(--text-heading);
   letter-spacing: -0.01em;
 }
 
@@ -141,7 +164,7 @@ header .container {
   gap: 10px;
   margin: 0;
   font-family: var(--heading-font);
-  font-size: 1.5rem;
+  font-size: var(--text-large);
   font-weight: 600;
   color: var(--color-heading);
 }
@@ -189,21 +212,6 @@ nav a[aria-current="page"] {
   text-decoration-thickness: 3px;
 }
 
-/* Settings is a gear icon (from the Lucide icon set). The hidden word "Settings" is read by screen readers. */
-.settings-link {
-  justify-content: center;
-  min-width: 48px;
-}
-
-.settings-link .icon {
-  display: block;
-}
-
-nav a.settings-link[aria-current="page"] {
-  color: var(--color-accent);
-  box-shadow: inset 0 -3px 0 var(--color-accent);
-}
-
 /* Hides text on screen but keeps it for screen readers. */
 .visually-hidden {
   position: absolute;
@@ -221,7 +229,7 @@ main {
 
 .page-intro {
   margin-bottom: 2rem;
-  font-size: 1.25rem;
+  font-size: var(--text-large);
   color: var(--color-muted);
 }
 
@@ -242,14 +250,14 @@ main {
 
 .entry-date {
   margin: 0 0 0.6rem;
-  font-size: 1.25rem;
+  font-size: var(--text-large);
   font-weight: 400;
   color: var(--color-text);
 }
 
 .date-label {
   display: block;
-  font-size: 16px;
+  font-size: var(--text-small);
   font-weight: normal;
   color: var(--color-muted);
 }
@@ -260,7 +268,7 @@ main {
   align-items: center;
   gap: 10px;
   margin-bottom: 0;
-  font-size: 16px;
+  font-size: var(--text-small);
   color: var(--color-muted);
 }
 
@@ -283,7 +291,7 @@ input[type="date"] {
   border: 1px solid var(--color-divider);
   border-radius: var(--radius-sm);
   background: var(--color-bg);
-  font-size: 16px;
+  font-size: var(--text-small);
   color: var(--color-muted);
 }
 
@@ -306,20 +314,20 @@ legend {
   width: 100%;
   margin-bottom: 0.5rem;
   padding: 0;
-  font-size: 1.2rem;
+  font-size: var(--text-large);
   font-weight: 400;
   color: var(--color-text);
 }
 
 /* Anything after the floated legend starts on a new line below it. */
-fieldset > p,
+fieldset>p,
 .choice-group {
   clear: both;
 }
 
 .hint {
   margin-bottom: 1rem;
-  font-size: 16px;
+  font-size: var(--text-small);
   color: var(--color-muted);
 }
 
@@ -356,12 +364,12 @@ fieldset > p,
 }
 
 /* Keyboard focus on the hidden radio draws the outline around its box. */
-.choice-group input[type="radio"]:focus-visible + span {
+.choice-group input[type="radio"]:focus-visible+span {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
-.choice-group label > span {
+.choice-group label>span {
   transition: background-color 150ms ease-out, border-color 150ms ease-out;
   display: flex;
   align-items: center;
@@ -374,13 +382,13 @@ fieldset > p,
 }
 
 /* Hover gives a gentle hint before choosing. */
-.choice-group label:hover > span {
+.choice-group label:hover>span {
   border-color: var(--color-text);
   background: var(--color-surface-2);
 }
 
 /* Selected answer: light background, dark text, thick brown border, bold text. */
-.choice-group input[type="radio"]:checked + span {
+.choice-group input[type="radio"]:checked+span {
   border: 2px solid var(--color-selected-border);
   background: var(--color-selected);
   color: var(--color-text);
@@ -388,7 +396,7 @@ fieldset > p,
 }
 
 /* A round orange check badge in the corner of the selected box (a shape, not only a color). */
-.choice-group input[type="radio"]:checked + span::after {
+.choice-group input[type="radio"]:checked+span::after {
   content: "";
   position: absolute;
   top: 50%;
@@ -400,7 +408,7 @@ fieldset > p,
 }
 
 /* Tremor scale: the radio sits at the top, the big number and word stack below it. */
-.choice-group-five label > span {
+.choice-group-five label>span {
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
@@ -409,7 +417,7 @@ fieldset > p,
 }
 
 /* On the tremor scale the check badge sits in the top-right corner. */
-.choice-group-five input[type="radio"]:checked + span::after {
+.choice-group-five input[type="radio"]:checked+span::after {
   top: 12px;
   margin-top: 0;
 }
@@ -425,11 +433,11 @@ fieldset > p,
   color: var(--color-accent);
 }
 
-/* Small drawings for the other questions: cups, battery, faces, pills. */
+/* Small drawings for the other questions: steam, sleep line, mouth, pill. Same wave idea as the tremor scale. */
 .choice-icon {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   margin-right: 10px;
   color: var(--color-accent);
 }
@@ -437,13 +445,9 @@ fieldset > p,
 /* The main question: bigger heading so it is clearly the star of the page. */
 /* It looks like the other section heading (h2) so the two sections match. */
 .feature-question legend {
-  font-size: 1.75rem;
+  font-size: var(--text-heading);
   font-weight: 700;
   letter-spacing: -0.01em;
-}
-
-.feature-question .scale-number {
-  font-size: 2.25rem;
 }
 
 /* The other four questions are grouped under one heading, two per row on bigger screens. */
@@ -459,37 +463,53 @@ main section.factors {
 
 .factors h2 {
   margin-top: 0;
+  font-size: var(--text-large);
 }
 
 .factor-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
-  margin-top: 1.5rem;
+  gap: 1.5rem;
+  margin-top: 1rem;
 }
 
 .factor-grid fieldset {
   margin: 0;
 }
 
+/* These four questions are quieter than the tremor question:
+   body-size bold question, smaller boxes, tighter gaps. */
+.factor-grid legend {
+  margin-bottom: 0.25rem;
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
 /* Inside the grid, each question's three answers stack in a short list. */
 .factor-grid .choice-group-three {
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 6px;
+  padding-top: 0.25rem;
 }
 
-.factor-grid .choice-group label > span {
-  min-height: 52px;
+/* Boxes stay 48px tall so they are still easy to hit with a shaky hand. */
+.factor-grid .choice-group label,
+.factor-grid .choice-group label>span {
+  min-height: 48px;
+}
+
+.factor-grid .choice-group label>span {
+  padding: 0.35rem 2.75rem 0.35rem 0.75rem;
 }
 
 .scale-number {
   font-family: var(--heading-font);
-  font-size: 1.75rem;
+  font-size: var(--text-heading);
   line-height: 1;
 }
 
 .scale-word {
-  font-size: 16px;
+  font-size: var(--text-small);
 }
 
 /* Notes and buttons are large enough to use with a steady, slow touch. */
@@ -500,7 +520,7 @@ main section.factors {
 .form-field label {
   display: block;
   margin-bottom: 0.5rem;
-  font-size: 1.2rem;
+  font-size: var(--text-large);
   font-weight: 400;
 }
 
@@ -549,7 +569,7 @@ button:disabled {
   width: 100%;
   min-height: 56px;
   padding: 14px 32px;
-  font-size: 18px;
+  font-size: var(--text-body);
 }
 
 #save-status,
@@ -568,7 +588,7 @@ button:disabled {
 
 .answer-count {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--text-small);
   color: var(--color-muted);
 }
 
@@ -590,7 +610,7 @@ button:disabled {
 }
 
 .save-card-title {
-  font-size: 1.2rem;
+  font-size: var(--text-large);
   font-weight: 400;
 }
 
@@ -695,7 +715,7 @@ tbody th {
 
 .chart-value {
   margin-bottom: 4px;
-  font-size: 15px;
+  font-size: var(--text-small);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
@@ -751,7 +771,7 @@ tbody th {
   flex-wrap: wrap;
   gap: 20px;
   margin-top: 10px;
-  font-size: 16px;
+  font-size: var(--text-small);
   color: var(--color-muted);
 }
 
@@ -780,7 +800,7 @@ tbody th {
   margin: 0 -3px;
   padding-top: 6px;
   border-top: 1px solid var(--color-divider);
-  font-size: 13px;
+  font-size: var(--text-small);
   text-align: center;
   color: var(--color-muted);
 }
@@ -861,7 +881,7 @@ td .danger-button {
 }
 
 .sources {
-  font-size: 16px;
+  font-size: var(--text-small);
   color: var(--color-muted);
 }
 
@@ -910,26 +930,29 @@ html.large-text {
   font-size: 120%;
 }
 
-html.large-text body {
-  font-size: 22px;
+html.large-text {
+  --text-body: 22px;
+  --text-small: 19px;
 }
 
-html.large-text .hint,
-html.large-text .entry-state,
-html.large-text .scale-word,
-html.large-text .chart-label,
-html.large-text footer p {
-  font-size: 19px;
-}
-
-html.large-text .chart-value {
-  font-size: 18px;
-}
-
-/* On small phones with larger text, answers stack in one column so words fit. */
+/* On small phones with larger text, answers stack in one column so words fit,
+   and the chart gives its day names a little more room. */
 @media (max-width: 480px) {
   html.large-text .choice-group {
     grid-template-columns: 1fr;
+  }
+
+  html.large-text #history-chart {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  html.large-text .chart-column {
+    padding: 0 1px;
+  }
+
+  html.large-text .chart-label {
+    margin: 0 -1px;
   }
 }
 
@@ -947,7 +970,7 @@ footer {
 
 footer p {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--text-small);
   color: var(--color-muted);
 }
 
@@ -980,7 +1003,7 @@ footer p {
 
   .factor-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 2.5rem 3rem;
+    gap: 1.75rem 2.5rem;
   }
 
   .factor-grid .choice-group-three {
